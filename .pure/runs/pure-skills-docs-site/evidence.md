@@ -1,9 +1,9 @@
 # Evidence: pure-skills-docs-site
 
 Verdict: Verified
-Commit: 8d201ae
-Date (UTC): 2026-12-24T22:44:21Z
-Claim: S1–S5 complete: skeleton, skill pages, workflow, install, quickstart, home, worked example (fresh checks)
+Commit: 3b8feb4
+Date (UTC): 2026-12-24T22:53:30Z
+Claim: S1–S6 complete: all routes, generated content, theme, accessibility, dist checks (fresh checks + browser QA)
 Verifier: same context
 
 ## Acceptance criteria
@@ -126,3 +126,24 @@ Verification:
 - Home links all 11 `/skills/<id>/` routes; example contains illustrative ship record, `Ship decision: GO`, and linked other examples → `S5 fresh verification: OK`
 
 Commit: `8d201aea05d2f4eee65d1409a1761b2171b6fd80`
+
+## Slice build evidence — S6
+
+Red / fixes:
+
+- Initially `BaseLayout.astro` did not import `global.css`, leaving pages unstyled (no stylesheet request in browser QA); added import and rebuilt.
+- Added `tests/dist.test.ts` before `scripts/check-dist.mjs`; failed on missing module; implemented checker (external runtime asset check refined for canonical links) → 4 tests pass.
+- Browser QA found horizontal overflow on `/workflow/` (fixed once CSS loaded; verified 0 overflow at 320/390/768/1280) and theme control visibility (fixed by CSS import).
+- Axe serious color-contrast findings addressed with `--accent-text` / `--accent-contrast`, muted text tokens, and AA-adjusted light Shiki colors + comment colors; light/dark × orange/green/blue axe checks pass.
+- Added sitemap integration, `robots.txt`, `404.astro` (noindex), `check:dist` script, CI dist step, and design lifecycle section sourced from `docs/design.md`.
+
+Verification:
+
+- `pnpm test` → 39 tests, 39 pass, 0 fail
+- `pnpm check` → 0 errors, 0 warnings, 0 hints
+- `pnpm build` → 17 pages built + sitemap-index.xml / sitemap-0.xml
+- `pnpm check:dist` → `Dist check passed: 17 HTML files verified.`
+- Browser QA (`node /tmp/opencode/qa/qa2.mjs`) → `Browser QA: all checks passed` (16 routes × 4 widths overflow/console/external requests, theme/accent persistence, skip link, keyboard activation, reduced motion, mobile docs menu, axe serious/critical on light/dark × 3 accents)
+- Screenshots inspected: `/tmp/opencode/shots/` (home/install/quickstart/workflow/example/skill pages, dark mode, mobile)
+
+Commit: `3b8feb4e2c2a76c5cd87beb4b297051eb0949e95`

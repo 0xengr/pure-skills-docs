@@ -97,15 +97,15 @@ Build the Pure Skills documentation site as a static Astro 7 / Tailwind v4 site 
 - Goal: Complete site-wide polish, SEO/static files, accessibility and responsive verification.
 - Areas/files: 404, robots, sitemap, `scripts/check-dist.mjs`, CSS/component refinements, dist tests.
 - Acceptance criteria:
-  - [ ] 404, sitemap, robots, canonical/meta/OG basics present
-  - [ ] Dist checker catches broken internal links, missing titles/descriptions/H1, external runtime assets
-  - [ ] Light/dark, three accents, persistence, reduced motion, keyboard/focus, console clean
-  - [ ] 320/390/768/1280 widths have no horizontal overflow
-  - [ ] Every spec criterion has evidence; unperformed checks labelled
+  - [x] 404, sitemap, robots, canonical/meta/OG basics present
+  - [x] Dist checker catches broken internal links, missing titles/descriptions/H1, external runtime assets
+  - [x] Light/dark, three accents, persistence, reduced motion, keyboard/focus, console clean
+  - [x] 320/390/768/1280 widths have no horizontal overflow
+  - [x] Every spec criterion has evidence; unperformed checks labelled
 - Write first tests: extend dist checker for routes, links, metadata; fail on incomplete build.
 - Verification: `pnpm test`, `pnpm check`, `pnpm build`, `node scripts/check-dist.mjs`; browser QA matrix.
 - Risks / rollback: browser unavailable → label manual checks unperformed.
-- Status: in-progress
+- Status: done
 
 ### S7 — Vercel deployment (explicit approval gate)
 - Depends on: S6

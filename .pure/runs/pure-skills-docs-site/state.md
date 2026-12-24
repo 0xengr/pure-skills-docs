@@ -2,8 +2,8 @@
 
 Spec: docs/specs/pure-skills-docs-site.md
 Plan: docs/plans/pure-skills-docs-site.md
-Commit: working tree
-Gate: build
+Commit: 3b8feb4
+Gate: evidence
 Status: active
 Pending decision: none
-Next skill: pure-verify
+Next skill: pure-review
