@@ -17,9 +17,9 @@ A static documentation site at `https://pure-skills.vercel.app` that matches the
 - [x] Site uses Astro 7 static output, Tailwind v4, pnpm, Shiki planetscale themes, and TypeScript 6.x.
 - [ ] Design keeps system monospace, flat borders, light/dark mode, orange/green/blue accents, accent-aware code highlighting, and the portfolio theme contract.
 - [ ] Routes exist: `/`, `/install/`, `/quickstart/`, `/workflow/`, 11 `/skills/<id>/` pages, `/example/`, `/404.html`, sitemap, and robots.
-- [ ] Each skill page shows what it solves, when to use, when not to, an example prompt, files it reads and writes, and the next skill, plus a pinned link to the full `SKILL.md`; the full body is not rendered.
+- [x] Each skill page shows what it solves, when to use, when not to, an example prompt, files it reads and writes, and the next skill, plus a pinned link to the full `SKILL.md`; the full body is not rendered.
 - [ ] Example prompts are verbatim from `tests/scenarios.md`; skill descriptions come from `SKILL.md` frontmatter; paths and handoffs come from `SKILL.md`; install commands and walkthrough content come from upstream docs.
-- [ ] Only editorial “what it solves” / “when not to” summaries live in this repo, with source-heading links validated by tests.
+- [x] Only editorial “what it solves” / “when not to” summaries live in this repo, with source-heading links validated by tests.
 - [ ] Install page, quickstart guided first run, workflow doors/gates page, and greenfield URL-shortener worked example are present; the example labels its sample ship record as illustrative.
 - [ ] Workflow page links to the upstream interactive explorer and does not embed it.
 - [ ] Theme tests cover boot/storage/system fallback, accent fallback/persistence, and control state; content tests cover 11 skills, metadata anchors, prompt equality, extraction, and routes.

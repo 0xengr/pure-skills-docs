@@ -1,9 +1,9 @@
 # Evidence: pure-skills-docs-site
 
 Verdict: Verified
-Commit: 3b2eb49
-Date (UTC): 2026-12-24T22:34:00Z
-Claim: S1 walking skeleton complete (fresh checks after final code change)
+Commit: 264ddcf
+Date (UTC): 2026-12-24T22:38:30Z
+Claim: S1 walking skeleton and S2 skill pages complete (fresh checks after final code change)
 Verifier: same context
 
 ## Acceptance criteria
@@ -62,3 +62,19 @@ Final checks:
 - Initial `pnpm check` failed due missing Node type definitions; added dev dependency `@types/node@^24.0.0` (resolved 24.19.5), reran check green.
 
 Commit: `47434977a7a4d9214a8a4f8f30788fed91ea03fa`
+
+### S2 checks
+- `pnpm test` → 23 tests, 23 pass, 0 fail (7 content tests + 16 theme tests)
+- `pnpm check` → Result (14 files): 0 errors, 0 warnings, 0 hints
+- `pnpm build` → 12 pages built including 11 `/skills/<id>/` routes
+- Smoke: 11 skill HTML files; skill page contains six block headings, verbatim scenario prompt, pinned source URL → `S2 smoke checks: OK`
+
+## Slice build evidence — S2
+
+Red:
+
+- Added `tests/skills.test.ts` before `src/lib/skills.ts` and `src/data/skill-summaries.ts`; `node --test tests/skills.test.ts` failed on missing module.
+- After adding first implementation, scenario parser mapped by title key and hit duplicate keys in later scenarios (`Duplicate scenario mapping for pure-build`); switched mapping to scenario numbers 1–11.
+- Next-skill extractor over-collected `pure-review` from pure-debug's handoff prose; constrained extraction to backticked/next values and `or` alternates; reran → 7 pass / 0 fail.
+
+Commit: `264ddcf4e8a211ef610d5466440f1d565627c363`

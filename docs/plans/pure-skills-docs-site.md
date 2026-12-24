@@ -36,16 +36,16 @@ Build the Pure Skills documentation site as a static Astro 7 / Tailwind v4 site 
 - Areas/files: `.gitmodules`, `upstream/pure-skills`, upstream pin config, skill summaries metadata, skill extraction module, docs layout, skill route, `tests/skills.test.ts`.
 - Interfaces: skill model and docs layout consumed by later pages.
 - Acceptance criteria:
-  - [ ] Submodule pinned; no skill facts hard-coded in page templates
-  - [ ] `/skills/<id>/` exists for all 11 skills
-  - [ ] Each page shows the six required blocks; prompts from `tests/scenarios.md`, paths/handoffs from `SKILL.md`
-  - [ ] Editorial summaries link to existing `SKILL.md` headings
-  - [ ] “Full SKILL.md” link points to the pinned commit
-  - [ ] Missing/extra skill, missing anchor, or changed structure fails tests
+  - [x] Submodule pinned; no skill facts hard-coded in page templates
+  - [x] `/skills/<id>/` exists for all 11 skills
+  - [x] Each page shows the six required blocks; prompts from `tests/scenarios.md`, paths/handoffs from `SKILL.md`
+  - [x] Editorial summaries link to existing `SKILL.md` headings
+  - [x] “Full SKILL.md” link points to the pinned commit
+  - [x] Missing/extra skill, missing anchor, or changed structure fails tests
 - Write first tests: `tests/skills.test.ts` extraction, metadata coverage/anchors, prompt equality, source URLs; run red first.
 - Verification: `pnpm test`, `pnpm check`, `pnpm build`; 11 built skill pages; spot-check against upstream.
 - Risks / rollback: brittle parsing → pure helpers + tests; pin commit and validate submodule state.
-- Status: in-progress
+- Status: done
 
 ### S3 — Workflow page (doors and gates)
 - Depends on: S2
