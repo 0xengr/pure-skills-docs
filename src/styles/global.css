@@ -1469,6 +1469,41 @@ html.dark[data-accent="blue"] {
     margin-top: 0;
   }
 
+  .guide-page .prose {
+    max-width: 74ch;
+  }
+
+  .guide-page .prose h2 {
+    margin-top: 1.6em;
+  }
+
+  .guide-page .prose > h2:first-child {
+    margin-top: 0;
+  }
+
+  .guide-note {
+    margin: 0 0 14px;
+    max-width: 70ch;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .guide-page .doc-section > .source-note {
+    margin-top: 14px;
+    color: var(--subtle);
+    font-size: 11.5px;
+  }
+
+  .guide-page .doc-section > .source-note a {
+    color: var(--muted);
+    text-decoration: none;
+  }
+
+  .guide-page .doc-section > .source-note a:hover {
+    color: var(--accent);
+  }
+
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;

@@ -1,0 +1,91 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import DocsLayout from '../components/DocsLayout.astro';
+import { loadGuideFragment } from '../lib/content.ts';
+import { upstreamUrl } from '../lib/skills.ts';
+
+const agentEntry = await loadGuideFragment('install-agent');
+const agent = await render(agentEntry);
+const manualEntry = await loadGuideFragment('install-manual');
+const manual = await render(manualEntry);
+const setupEntry = await loadGuideFragment('install-setup-guide');
+const setup = await render(setupEntry);
+const agentSetupUrl = upstreamUrl('docs/agent-setup.md');
+---
+
+<BaseLayout
+  title="Install"
+  description="Install Pure Skills with the agent setup prompt or the skills CLI."
+>
+  <DocsLayout>
+    <article class="doc-page guide-page">
+      <header class="page-head doc-head">
+        <p class="kicker">Get started</p>
+        <h1 class="page-title">Install Pure Skills</h1>
+        <p class="page-intro">
+          Let your coding agent set it up, or install the skills manually from the pinned upstream
+          commands. Choose a project install unless you explicitly want a global one.
+        </p>
+      </header>
+
+      <section class="doc-section">
+        <div class="doc-section-head">
+          <span class="doc-section-index">01</span>
+          <h2>{agentEntry.data.title}</h2>
+        </div>
+        <div class="prose">
+          <agent.Content />
+        </div>
+        <p class="source-note">
+          <a href={agentEntry.data.sourceUrl} target="_blank" rel="noopener noreferrer">
+            README source ↗
+          </a>
+        </p>
+      </section>
+
+      <section class="doc-section">
+        <div class="doc-section-head">
+          <span class="doc-section-index">02</span>
+          <h2>{manualEntry.data.title}</h2>
+        </div>
+        <div class="prose">
+          <manual.Content />
+        </div>
+        <p class="source-note">
+          <a href={manualEntry.data.sourceUrl} target="_blank" rel="noopener noreferrer">
+            README source ↗
+          </a>
+        </p>
+      </section>
+
+      <section class="doc-section">
+        <div class="doc-section-head">
+          <span class="doc-section-index">03</span>
+          <h2>What the agent follows</h2>
+        </div>
+        <p class="guide-note">
+          The agent setup guide tells your agent how to detect its harness, install into the
+          project, verify all 11 skills, and ask before changing repository instructions.
+        </p>
+        <div class="prose">
+          <setup.Content />
+        </div>
+        <p class="source-note">
+          <a href={setupEntry.data.sourceUrl} target="_blank" rel="noopener noreferrer">
+            Agent setup guide source ↗
+          </a>
+          {' · '}
+          <a href={agentSetupUrl} target="_blank" rel="noopener noreferrer">
+            Full docs/agent-setup.md ↗
+          </a>
+        </p>
+      </section>
+
+      <footer class="skill-footer">
+        <a class="btn btn-primary" href="/quickstart/">Next: Quickstart</a>
+        <a class="btn" href="/workflow/">See the workflow</a>
+      </footer>
+    </article>
+  </DocsLayout>
+</BaseLayout>

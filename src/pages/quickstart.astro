@@ -1,0 +1,95 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import DocsLayout from '../components/DocsLayout.astro';
+import { loadGuideFragment } from '../lib/content.ts';
+
+const installEntry = await loadGuideFragment('install-agent');
+const install = await render(installEntry);
+const taskEntry = await loadGuideFragment('quickstart-task');
+const task = await render(taskEntry);
+const routerEntry = await loadGuideFragment('quickstart-router');
+const router = await render(routerEntry);
+const stepsEntry = await loadGuideFragment('quickstart-steps');
+const steps = await render(stepsEntry);
+---
+
+<BaseLayout
+  title="Quickstart"
+  description="A guided first run with Pure Skills: install, give your agent a task, and clear the spec and plan approval gates."
+>
+  <DocsLayout>
+    <article class="doc-page guide-page">
+      <header class="page-head doc-head">
+        <p class="kicker">First run</p>
+        <h1 class="page-title">Quickstart</h1>
+        <p class="page-intro">
+          Go from an empty or existing project to an approved plan without letting code start
+          early. Pure Skills stops twice before implementation: first for the spec, then for the
+          plan.
+        </p>
+      </header>
+
+      <section class="doc-section">
+        <div class="doc-section-head">
+          <span class="doc-section-index">01</span>
+          <h2>Install the skills</h2>
+        </div>
+        <div class="prose">
+          <install.Content />
+        </div>
+        <p class="source-note">
+          <a href={installEntry.data.sourceUrl} target="_blank" rel="noopener noreferrer">
+            README source ↗
+          </a>
+          {' · '}
+          <a href="/install/">All install options</a>
+        </p>
+      </section>
+
+      <section class="doc-section">
+        <div class="doc-section-head">
+          <span class="doc-section-index">02</span>
+          <h2>Give it a task</h2>
+        </div>
+        <p class="guide-note">
+          Give your agent a normal request. For a first run, use the small greenfield example from
+          the README:
+        </p>
+        <div class="prose">
+          <task.Content />
+          <router.Content />
+        </div>
+        <p class="source-note">
+          <a href={routerEntry.data.sourceUrl} target="_blank" rel="noopener noreferrer">
+            Router source ↗
+          </a>
+        </p>
+      </section>
+
+      <section class="doc-section">
+        <div class="doc-section-head">
+          <span class="doc-section-index">03</span>
+          <h2>Clear the two approval gates</h2>
+        </div>
+        <p class="guide-note">
+          Watch the run stop after the research step for spec approval, then again after planning
+          for plan approval. The remaining steps build and verify only after you approve.
+        </p>
+        <div class="prose">
+          <steps.Content />
+        </div>
+        <p class="source-note">
+          <a href={stepsEntry.data.sourceUrl} target="_blank" rel="noopener noreferrer">
+            README example source ↗
+          </a>
+        </p>
+      </section>
+
+      <footer class="skill-footer">
+        <a class="btn btn-primary" href="/example/">See the full worked example</a>
+        <a class="btn" href="/workflow/">Read the workflow</a>
+      </footer>
+    </article>
+  </DocsLayout>
+</BaseLayout>
