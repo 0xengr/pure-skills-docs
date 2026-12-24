@@ -53,14 +53,14 @@ Build the Pure Skills documentation site as a static Astro 7 / Tailwind v4 site 
 - Areas/files: workflow helpers, workflow route, `tests/workflow.test.ts`.
 - Interfaces: doors, gates, shortcut, routing, skill groups.
 - Acceptance criteria:
-  - [ ] Shows three doors, four gates, small-task shortcut, routing rules from source
-  - [ ] Groups/order from `skills.sh.json`; links to all 11 skill pages
-  - [ ] Links to upstream explorer at pinned commit; no iframe
-  - [ ] Sidebar/mobile layout work in both themes
+  - [x] Shows three doors, four gates, small-task shortcut, routing rules from source
+  - [x] Groups/order from `skills.sh.json`; links to all 11 skill pages
+  - [x] Links to upstream explorer at pinned commit; no iframe
+  - [x] Sidebar/mobile layout work in both themes
 - Write first tests: workflow extraction test for sections/counts/links; fail first.
 - Verification: `pnpm test`, `pnpm check`, `pnpm build`; check built workflow page.
 - Risks / rollback: upstream section changes fail tests; no guessed fallback.
-- Status: todo
+- Status: done
 
 ### S4 — Install and Quickstart pages
 - Depends on: S3

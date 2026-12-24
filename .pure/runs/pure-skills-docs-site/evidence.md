@@ -1,9 +1,9 @@
 # Evidence: pure-skills-docs-site
 
 Verdict: Verified
-Commit: 264ddcf
-Date (UTC): 2026-12-24T22:38:30Z
-Claim: S1 walking skeleton and S2 skill pages complete (fresh checks after final code change)
+Commit: cebdce9
+Date (UTC): 2026-12-24T22:39:54Z
+Claim: S1–S3 complete: skeleton, skill pages, workflow page (fresh checks)
 Verifier: same context
 
 ## Acceptance criteria
@@ -78,3 +78,19 @@ Red:
 - Next-skill extractor over-collected `pure-review` from pure-debug's handoff prose; constrained extraction to backticked/next values and `or` alternates; reran → 7 pass / 0 fail.
 
 Commit: `264ddcf4e8a211ef610d5466440f1d565627c363`
+
+## Slice build evidence — S3
+
+Red:
+
+- Added `tests/workflow.test.ts` before `src/lib/workflow.ts`; `node --test tests/workflow.test.ts` failed on missing module.
+- Implemented extraction from README doors/gates, `pure-flow` routing table/shortcut, and `routing.md`; targeted tests → 4 pass / 0 fail.
+
+Verification:
+
+- `pnpm test` → 27 tests, 27 pass, 0 fail
+- `pnpm check` → Result (17 files): 0 errors, 0 warnings, 0 hints
+- `pnpm build` → 13 pages built
+- `dist/workflow/index.html` contains doors/gates headings, small-task shortcut, explorer link → `S3 smoke checks: OK`; fresh run after commit → `S3 fresh verification: OK`
+
+Commit: `cebdce90c1dc53c65b0183ab99cab58a225b2259`

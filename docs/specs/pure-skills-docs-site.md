@@ -21,7 +21,7 @@ A static documentation site at `https://pure-skills.vercel.app` that matches the
 - [ ] Example prompts are verbatim from `tests/scenarios.md`; skill descriptions come from `SKILL.md` frontmatter; paths and handoffs come from `SKILL.md`; install commands and walkthrough content come from upstream docs.
 - [x] Only editorial “what it solves” / “when not to” summaries live in this repo, with source-heading links validated by tests.
 - [ ] Install page, quickstart guided first run, workflow doors/gates page, and greenfield URL-shortener worked example are present; the example labels its sample ship record as illustrative.
-- [ ] Workflow page links to the upstream interactive explorer and does not embed it.
+- [x] Workflow page links to the upstream interactive explorer and does not embed it.
 - [ ] Theme tests cover boot/storage/system fallback, accent fallback/persistence, and control state; content tests cover 11 skills, metadata anchors, prompt equality, extraction, and routes.
 - [ ] `pnpm test`, `pnpm check`, `pnpm build` pass; dist checks catch broken internal links, missing metadata, and external runtime assets.
 - [ ] Browser/responsive checks cover 320/390/768/1280px, both themes, three accents, reduced motion, keyboard use, and console cleanliness.
