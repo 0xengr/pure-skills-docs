@@ -1,0 +1,3 @@
+[submodule "upstream/pure-skills"]
+	path = upstream/pure-skills
+	url = https://github.com/0xengr/pure-skills.git

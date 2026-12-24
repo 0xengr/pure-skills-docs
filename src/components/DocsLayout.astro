@@ -1,0 +1,105 @@
+---
+import { getSkillGroups, loadSkills } from '../lib/skills';
+
+const pathname = Astro.url.pathname;
+const currentPath = pathname.endsWith('/') ? pathname : `${pathname}/`;
+
+const guides = [
+  { href: '/', label: 'Home' },
+  { href: '/install/', label: 'Install' },
+  { href: '/quickstart/', label: 'Quickstart' },
+  { href: '/workflow/', label: 'Workflow' },
+  { href: '/example/', label: 'Worked example' },
+];
+
+const groups = getSkillGroups();
+const knownIds = new Set(loadSkills().map((skill) => skill.id));
+const isCurrent = (href: string) => currentPath === href;
+---
+
+<div class="docs-layout">
+  <aside class="docs-sidebar" aria-label="Documentation navigation">
+    <details class="docs-nav-mobile">
+      <summary>Docs menu</summary>
+      <nav class="docs-nav" aria-label="Docs sections">
+        <div class="docs-nav-group">
+          <p class="docs-nav-title">Guide</p>
+          <ul class="docs-nav-list">
+            {
+              guides.map((item) => (
+                <li>
+                  <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+                    {item.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        {
+          groups.map((group) => (
+            <div class="docs-nav-group">
+              <p class="docs-nav-title">{group.title}</p>
+              <ul class="docs-nav-list">
+                {group.skills
+                  .filter((id) => knownIds.has(id))
+                  .map((id) => (
+                    <li>
+                      <a
+                        href={`/skills/${id}/`}
+                        aria-current={isCurrent(`/skills/${id}/`) ? 'page' : undefined}
+                      >
+                        {id}
+                      </a>
+                    </li>
+                  ))}
+              </ul>
+            </div>
+          ))
+        }
+      </nav>
+    </details>
+
+    <nav class="docs-nav docs-nav-desktop" aria-label="Docs sections">
+      <div class="docs-nav-group">
+        <p class="docs-nav-title">Guide</p>
+        <ul class="docs-nav-list">
+          {
+            guides.map((item) => (
+              <li>
+                <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      {
+        groups.map((group) => (
+          <div class="docs-nav-group">
+            <p class="docs-nav-title">{group.title}</p>
+            <ul class="docs-nav-list">
+              {group.skills
+                .filter((id) => knownIds.has(id))
+                .map((id) => (
+                  <li>
+                    <a
+                      href={`/skills/${id}/`}
+                      aria-current={isCurrent(`/skills/${id}/`) ? 'page' : undefined}
+                    >
+                      {id}
+                    </a>
+                  </li>
+                ))}
+            </ul>
+          </div>
+        ))
+      }
+    </nav>
+  </aside>
+
+  <div class="docs-main">
+    <slot />
+  </div>
+</div>

@@ -45,7 +45,7 @@ Build the Pure Skills documentation site as a static Astro 7 / Tailwind v4 site 
 - Write first tests: `tests/skills.test.ts` extraction, metadata coverage/anchors, prompt equality, source URLs; run red first.
 - Verification: `pnpm test`, `pnpm check`, `pnpm build`; 11 built skill pages; spot-check against upstream.
 - Risks / rollback: brittle parsing → pure helpers + tests; pin commit and validate submodule state.
-- Status: todo
+- Status: in-progress
 
 ### S3 — Workflow page (doors and gates)
 - Depends on: S2
