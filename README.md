@@ -17,11 +17,23 @@ pnpm check     # astro check / TypeScript
 pnpm build     # static build to dist/
 pnpm check:dist # verify built routes, links, metadata, sitemap
 pnpm preview   # preview built site
+pnpm smoke     # production smoke check (defaults to https://pure-skills.vercel.app)
 ```
 
 ## Source of truth
 
 Upstream Pure Skills content is consumed from the pinned `upstream/pure-skills` submodule. Do not hand-copy facts into page templates.
+
+## Deploy
+
+Production deploys happen only after explicit approval:
+
+```bash
+vercel deploy --prod --yes --project pure-skills --create-if-missing
+pnpm smoke
+```
+
+The project is a static Vercel deployment at `https://pure-skills.vercel.app`.
 
 ## Project docs
 

@@ -19,6 +19,7 @@
 - Build: `pnpm build`
 - Preview: `pnpm preview`
 - Dist checks: `pnpm check:dist`
+- Production smoke: `pnpm smoke` (after explicit deploy approval)
 
 ## Docs
 
