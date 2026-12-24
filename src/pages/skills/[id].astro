@@ -1,13 +1,10 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import DocsLayout from '../../components/DocsLayout.astro';
-import { loadSkills, type Skill } from '../../lib/skills.ts';
+import { skillStaticPaths, type Skill } from '../../lib/skills.ts';
 
 export function getStaticPaths() {
-  return loadSkills().map((skill) => ({
-    params: { id: skill.id },
-    props: { skill },
-  }));
+  return skillStaticPaths();
 }
 
 interface Props {

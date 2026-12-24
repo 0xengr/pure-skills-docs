@@ -408,8 +408,14 @@ export function loadSkills(): Skill[] {
   });
 }
 
-export function skillPageRoutes(): string[] {
-  return loadSkills().map((skill) => `/skills/${skill.id}/`);
+export function skillStaticPaths(): Array<{
+  params: { id: string };
+  props: { skill: Skill };
+}> {
+  return loadSkills().map((skill) => ({
+    params: { id: skill.id },
+    props: { skill },
+  }));
 }
 
 export function getSkillGroups(): SkillGroup[] {

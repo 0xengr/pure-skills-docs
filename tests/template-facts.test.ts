@@ -1,14 +1,11 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
-const templates = [
-  'src/pages/index.astro',
-  'src/pages/workflow.astro',
-  'src/pages/install.astro',
-  'src/components/Footer.astro',
-  'src/pages/skills/[id].astro',
-];
+const pageTemplates = readdirSync('src/pages', { recursive: true })
+  .filter((entry) => typeof entry === 'string' && entry.endsWith('.astro'))
+  .map((entry) => `src/pages/${entry}`);
+const templates = [...pageTemplates, 'src/components/Footer.astro', 'src/components/Header.astro'];
 
 test('page templates do not hard-code upstream counts, gates, or commit pins', () => {
   for (const file of templates) {

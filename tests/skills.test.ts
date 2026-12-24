@@ -7,7 +7,7 @@ import {
   UPSTREAM_COMMIT,
   getSkillGroups,
   loadSkills,
-  skillPageRoutes,
+  skillStaticPaths,
   upstreamUrl,
 } from '../src/lib/skills.ts';
 import { SKILL_SUMMARIES } from '../src/data/skill-summaries.ts';
@@ -94,12 +94,13 @@ test('extracts path references from each SKILL.md with source lines', () => {
   assert.ok(forge?.paths.some((ref) => ref.path === 'references/pressure-tests.md'));
 });
 
-test('derives a static route for every skill', () => {
-  const routes = skillPageRoutes();
-  assert.equal(routes.length, 11);
+test('derives a static route for every skill through the shared static-paths builder', () => {
+  const paths = skillStaticPaths();
+  assert.equal(paths.length, 11);
+  const routes = paths.map((entry) => `/skills/${entry.params.id}/`);
   assert.ok(routes.includes('/skills/pure-flow/'));
-  for (const skill of loadSkills()) {
-    assert.ok(routes.includes(`/skills/${skill.id}/`));
+  for (const entry of paths) {
+    assert.equal(entry.props.skill.id, entry.params.id);
   }
 });
 
