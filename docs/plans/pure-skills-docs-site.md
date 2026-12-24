@@ -83,14 +83,14 @@ Build the Pure Skills documentation site as a static Astro 7 / Tailwind v4 site 
 - Areas/files: home route, example route, `tests/home-example.test.ts`.
 - Interfaces: skill cards from skill model; README example steps.
 - Acceptance criteria:
-  - [ ] Home describes Pure Skills, summarizes doors/gates, lists all 11 skills with generated descriptions/links
-  - [ ] Example renders README greenfield walkthrough through ship; sample ship record labelled illustrative
-  - [ ] No invented results; other examples only linked
-  - [ ] Header/footer/navigation final; source attribution present
+  - [x] Home describes Pure Skills, summarizes doors/gates, lists all 11 skills with generated descriptions/links
+  - [x] Example renders README greenfield walkthrough through ship; sample ship record labelled illustrative
+  - [x] No invented results; other examples only linked
+  - [x] Header/footer/navigation final; source attribution present
 - Write first tests: home skill-card coverage and example-step/label assertions; fail first.
 - Verification: `pnpm test`, `pnpm check`, `pnpm build`; inspect built home/example HTML.
 - Risks / rollback: README example structure changes fail tests; review before bump.
-- Status: todo
+- Status: done
 
 ### S6 — Site finish and quality gates
 - Depends on: S5

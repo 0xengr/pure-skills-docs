@@ -1,9 +1,9 @@
 # Evidence: pure-skills-docs-site
 
 Verdict: Verified
-Commit: e0ba356
-Date (UTC): 2026-12-24T22:43:11Z
-Claim: S1–S4 complete: skeleton, skill pages, workflow, install + quickstart (fresh checks)
+Commit: 8d201ae
+Date (UTC): 2026-12-24T22:44:21Z
+Claim: S1–S5 complete: skeleton, skill pages, workflow, install, quickstart, home, worked example (fresh checks)
 Verifier: same context
 
 ## Acceptance criteria
@@ -110,3 +110,19 @@ Verification:
 - Built install has highlighted bash block and pinned agent-setup links; quickstart has verbatim task and gate stops → `S4 fresh verification: OK`
 
 Commit: `e0ba3568724f6256e0f2a151c7ddbce5998118d5`
+
+## Slice build evidence — S5
+
+Red:
+
+- Added `tests/home-example.test.ts` before `loadOtherExampleLinks` and greenfield example extraction; `node --test tests/home-example.test.ts` failed on missing export/entry.
+- Added greenfield example entry + other-example link extraction; targeted tests → 2 pass / 0 fail.
+
+Verification:
+
+- `pnpm test` → 34 tests, 34 pass, 0 fail
+- `pnpm check` → 0 errors, 0 warnings, 0 hints
+- `pnpm build` → 16 pages built including `/` home and `/example/`
+- Home links all 11 `/skills/<id>/` routes; example contains illustrative ship record, `Ship decision: GO`, and linked other examples → `S5 fresh verification: OK`
+
+Commit: `8d201aea05d2f4eee65d1409a1761b2171b6fd80`
