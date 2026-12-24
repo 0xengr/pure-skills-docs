@@ -1273,6 +1273,202 @@ html.dark[data-accent="blue"] {
     border-top: 1px dashed var(--line-strong);
   }
 
+  /* Workflow and guide pages -------------------------------------------------- */
+
+  .doc-page {
+    max-width: 920px;
+    padding-bottom: 24px;
+  }
+
+  .doc-head {
+    padding-top: 40px;
+    padding-bottom: 22px;
+    border-bottom: 1px dashed var(--line-strong);
+  }
+
+  .doc-section {
+    padding-top: 30px;
+  }
+
+  .doc-section + .doc-section {
+    margin-top: 30px;
+    border-top: 1px dashed var(--line);
+  }
+
+  .doc-section-head {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .doc-section-index {
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+
+  .doc-section-head h2 {
+    margin: 0;
+    color: var(--ink);
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    text-decoration: underline;
+    text-decoration-color: var(--line-strong);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 5px;
+  }
+
+  .door-grid,
+  .gate-grid,
+  .group-list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  @media (min-width: 760px) {
+    .door-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .gate-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .group-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .doc-card {
+    padding: 18px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+  }
+
+  .doc-card h3 {
+    margin: 0;
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .doc-card p {
+    margin: 8px 0 0;
+    color: var(--text);
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .doc-card .source-note {
+    margin-top: 12px;
+    color: var(--subtle);
+    font-size: 11.5px;
+  }
+
+  .door-steps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 14px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .door-steps li {
+    position: relative;
+    font-size: 11.5px;
+  }
+
+  .door-steps li + li::before {
+    content: "→";
+    margin-right: 6px;
+    color: var(--subtle);
+  }
+
+  .door-steps a {
+    padding: 2px 5px;
+    border: 1px solid var(--line);
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .door-steps a:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .gate-number {
+    margin: 0 0 6px !important;
+    color: var(--accent) !important;
+    font-size: 10.5px !important;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .shortcut-intro {
+    color: var(--muted) !important;
+  }
+
+  .shortcut-rules {
+    margin: 12px 0;
+    padding-left: 1.25em;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .shortcut-rules li::marker {
+    color: var(--accent);
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--line);
+  }
+
+  .routing-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+    line-height: 1.6;
+  }
+
+  .routing-table th,
+  .routing-table td {
+    padding: 9px 11px;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .routing-table th {
+    background: var(--panel);
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  .routing-table tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .routing-table td:first-child {
+    width: 38%;
+    color: var(--muted);
+  }
+
+  .routing-table td:last-child {
+    color: var(--ink);
+  }
+
+  .skill-footer .source-note {
+    margin-top: 0;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;

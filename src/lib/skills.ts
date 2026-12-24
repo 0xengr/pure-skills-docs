@@ -4,7 +4,7 @@ import { SKILL_SUMMARIES } from '../data/skill-summaries.ts';
 
 export const UPSTREAM_REPO = '0xengr/pure-skills';
 export const UPSTREAM_COMMIT = '9681a9026851445061647d1ddffe0a033977a042';
-const UPSTREAM_ROOT = path.join(process.cwd(), 'upstream/pure-skills');
+export const UPSTREAM_ROOT = path.join(process.cwd(), 'upstream/pure-skills');
 
 export interface SkillPathRef {
   path: string;

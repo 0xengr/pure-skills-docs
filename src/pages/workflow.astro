@@ -1,0 +1,171 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import DocsLayout from '../components/DocsLayout.astro';
+import { getSkillGroups, loadSkills } from '../lib/skills.ts';
+import { loadWorkflow } from '../lib/workflow.ts';
+
+const workflow = loadWorkflow();
+const groups = getSkillGroups();
+const skills = loadSkills();
+const knownIds = new Set(skills.map((skill) => skill.id));
+
+const plainRoute = (text: string) => text.replace(/`/g, '').replace(/\*\*/g, '');
+---
+
+<BaseLayout
+  title="Workflow"
+  description="Pure Skills workflow: three entry doors, four gates, the small-task shortcut, and routing rules generated from the pinned upstream repository."
+>
+  <DocsLayout>
+    <article class="doc-page workflow-page">
+      <header class="page-head doc-head">
+        <p class="kicker">How it works</p>
+        <h1 class="page-title">Three doors, four gates</h1>
+        <p class="page-intro">
+          Pure Skills routes a task through one of three entry doors and enforces four gates.
+          Every door, gate, and route on this page is generated from the pinned source files.
+        </p>
+      </header>
+
+      <section class="doc-section">
+        <div class="doc-section-head">
+          <span class="doc-section-index">01</span>
+          <h2>Doors</h2>
+        </div>
+        <div class="door-grid">
+          {
+            workflow.doors.map((door) => (
+              <article class="doc-card">
+                <h3>{door.title}</h3>
+                <p>{door.description}</p>
+                <ol class="door-steps">
+                  {door.steps.map((step) => (
+                    <li>
+                      {knownIds.has(step) ? <a href={`/skills/${step}/`}>{step}</a> : step}
+                    </li>
+                  ))}
+                </ol>
+                <p class="source-note">
+                  <a href={door.sourceUrl} target="_blank" rel="noopener noreferrer">
+                    Routing rules ↗
+                  </a>
+                </p>
+              </article>
+            ))
+          }
+        </div>
+      </section>
+
+      <section class="doc-section">
+        <div class="doc-section-head">
+          <span class="doc-section-index">02</span>
+          <h2>Gates</h2>
+        </div>
+        <div class="gate-grid">
+          {
+            workflow.gates.map((gate, index) => (
+              <article class="doc-card gate-card">
+                <p class="gate-number">Gate {String(index + 1).padStart(2, '0')}</p>
+                <h3>{gate.title}</h3>
+                <p>{gate.description}</p>
+                <p class="source-note">
+                  <a href={gate.sourceUrl} target="_blank" rel="noopener noreferrer">
+                    README source ↗
+                  </a>
+                </p>
+              </article>
+            ))
+          }
+        </div>
+      </section>
+
+      <section class="doc-section">
+        <div class="doc-section-head">
+          <span class="doc-section-index">03</span>
+          <h2>Small-task shortcut</h2>
+        </div>
+        <div class="doc-card">
+          <p>{workflow.shortcut.readmeNote}</p>
+          <p class="shortcut-intro">{workflow.shortcut.intro}</p>
+          <ul class="shortcut-rules">
+            {workflow.shortcut.rules.map((rule) => <li>{rule}</li>)}
+          </ul>
+          <p>{workflow.shortcut.after}</p>
+          <p class="source-note">
+            <a href={workflow.shortcut.readmeSourceUrl} target="_blank" rel="noopener noreferrer">
+              README summary ↗
+            </a>
+            {' · '}
+            <a href={workflow.shortcut.sourceUrl} target="_blank" rel="noopener noreferrer">
+              pure-flow rules ↗
+            </a>
+          </p>
+        </div>
+      </section>
+
+      <section class="doc-section">
+        <div class="doc-section-head">
+          <span class="doc-section-index">04</span>
+          <h2>Routing table</h2>
+        </div>
+        <div class="table-wrap">
+          <table class="routing-table">
+            <thead>
+              <tr>
+                <th scope="col">Situation</th>
+                <th scope="col">Route</th>
+              </tr>
+            </thead>
+            <tbody>
+              {
+                workflow.routingRows.map((row) => (
+                  <tr>
+                    <td>{plainRoute(row.situation)}</td>
+                    <td>{plainRoute(row.routeText)}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+        <p class="source-note">
+          <a href={workflow.routingSourceUrl} target="_blank" rel="noopener noreferrer">
+            pure-flow SKILL.md ↗
+          </a>
+        </p>
+      </section>
+
+      <section class="doc-section">
+        <div class="doc-section-head">
+          <span class="doc-section-index">05</span>
+          <h2>Skills by stage</h2>
+        </div>
+        <div class="group-list">
+          {
+            groups.map((group) => (
+              <article class="doc-card">
+                <h3>{group.title}</h3>
+                <p>{group.description}</p>
+                <div class="next-list">
+                  {group.skills
+                    .filter((id) => knownIds.has(id))
+                    .map((id) => (
+                      <a class="next-chip" href={`/skills/${id}/`}>{id}</a>
+                    ))}
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </section>
+
+      <footer class="skill-footer">
+        <a class="btn btn-primary" href={workflow.explorerUrl} target="_blank" rel="noopener noreferrer">
+          Open interactive explorer ↗
+        </a>
+        <a class="btn" href="/install/">Install Pure Skills</a>
+        <a class="btn" href="/example/">See a worked example</a>
+      </footer>
+    </article>
+  </DocsLayout>
+</BaseLayout>
