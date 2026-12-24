@@ -17,18 +17,18 @@ Build the Pure Skills documentation site as a static Astro 7 / Tailwind v4 site 
 - Areas/files: package/config files, `src/styles/global.css`, `src/lib/theme.ts`, `src/components/ThemeControl.astro`, `src/layouts/BaseLayout.astro`, `src/themes/planetscale-*.json`, placeholder home, `tests/theme.test.ts`, `AGENTS.md`, `docs/`.
 - Interfaces: theme boot/control exports; `BaseLayout` props; design tokens/prose CSS; `pnpm test|check|build|dev|preview`.
 - Acceptance criteria:
-  - [ ] Astro 7.5.x static build works with site URL `https://pure-skills.vercel.app`
-  - [ ] System mono, light/dark tokens, orange/green/blue accents, flat borders, Shiki planetscale themes configured
-  - [ ] Theme boot/control behavior matches portfolio contract
-  - [ ] TypeScript 6.x, Node engine ≥22.23.4, pnpm pinned
-  - [ ] Project context docs and approved spec/plan recorded
+  - [x] Astro 7.5.x static build works with site URL `https://pure-skills.vercel.app`
+  - [x] System mono, light/dark tokens, orange/green/blue accents, flat borders, Shiki planetscale themes configured
+  - [x] Theme boot/control behavior matches portfolio contract
+  - [x] TypeScript 6.x, Node engine ≥22.23.4, pnpm pinned
+  - [x] Project context docs and approved spec/plan recorded
 - Write first tests: `tests/theme.test.ts` covering boot fallbacks and control state/persistence.
 - Verification:
   - `pnpm test` → theme tests pass
   - `pnpm check` → 0 errors
   - `pnpm build` → succeeds; built home has boot script and theme control, no external runtime assets
 - Risks / rollback: TS 7 incompatible with check tool → pin `^6.0.3`; revert scaffold on failure.
-- Status: in-progress
+- Status: done
 
 ### S2 — Skill pages generated from upstream `SKILL.md`
 - Depends on: S1

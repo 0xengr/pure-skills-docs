@@ -14,7 +14,7 @@ A static documentation site at `https://pure-skills.vercel.app` that matches the
 ## Acceptance criteria
 
 - [ ] `0xengr/pure-skills` is consumed as a pinned git submodule at `upstream/pure-skills`; build-time code reads `skills/*/SKILL.md`, `README.md`, `docs/agent-setup.md`, `docs/design.md`, `skills.sh.json`, and `tests/scenarios.md` directly.
-- [ ] Site uses Astro 7 static output, Tailwind v4, pnpm, Shiki planetscale themes, and TypeScript 6.x.
+- [x] Site uses Astro 7 static output, Tailwind v4, pnpm, Shiki planetscale themes, and TypeScript 6.x.
 - [ ] Design keeps system monospace, flat borders, light/dark mode, orange/green/blue accents, accent-aware code highlighting, and the portfolio theme contract.
 - [ ] Routes exist: `/`, `/install/`, `/quickstart/`, `/workflow/`, 11 `/skills/<id>/` pages, `/example/`, `/404.html`, sitemap, and robots.
 - [ ] Each skill page shows what it solves, when to use, when not to, an example prompt, files it reads and writes, and the next skill, plus a pinned link to the full `SKILL.md`; the full body is not rendered.
