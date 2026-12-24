@@ -35,7 +35,7 @@ const skillsById = new Map(skills.map((skill) => [skill.id, skill]));
     <div class="section-head">
       <div class="section-heading">
         <span class="section-index">01</span>
-        <h2 class="section-title">Three doors, four gates</h2>
+        <h2 class="section-title">{workflow.doors.length} doors, {workflow.gates.length} gates</h2>
       </div>
       <a class="section-link" href="/workflow/">Open workflow →</a>
     </div>
@@ -73,7 +73,7 @@ const skillsById = new Map(skills.map((skill) => [skill.id, skill]));
     <div class="section-head">
       <div class="section-heading">
         <span class="section-index">02</span>
-        <h2 class="section-title">The 11 skills</h2>
+        <h2 class="section-title">{skills.length} skills</h2>
       </div>
       <a class="section-link" href="/workflow/">See how they route →</a>
     </div>

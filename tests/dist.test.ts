@@ -1,6 +1,17 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import {
+  collectDistErrors,
   findBrokenInternalLinks,
   validateHtml,
 } from '../scripts/check-dist.mjs';
@@ -50,4 +61,73 @@ test('findBrokenInternalLinks resolves local targets and ignores external links'
   const errors = findBrokenInternalLinks(broken, exists);
   assert.equal(errors.length, 1);
   assert.match(errors[0], /\/skills\/missing\//);
+});
+
+
+const SITE_URL = 'https://pure-skills.vercel.app';
+const skillIds = readdirSync('upstream/pure-skills/skills', { withFileTypes: true })
+  .filter((entry) => entry.isDirectory())
+  .map((entry) => entry.name)
+  .sort();
+
+function fixtureHtml(body: string) {
+  return `<!doctype html><html><head><title>Fixture</title><meta name="description" content="Fixture page"><link rel="stylesheet" href="/_astro/site.css"></head><body><div class="theme-control"></div>${body}</body></html>`;
+}
+
+function skillBody() {
+  return `<h1>Skill</h1><h2>What it solves</h2><h2>When to use it</h2><h2>When not to use it</h2><h2>Example prompt</h2><h2>Files it reads and writes</h2><h2>Next skill</h2>`;
+}
+
+function makeDistFixture(mutator?: (dir: string) => void) {
+  const dir = mkdtempSync(path.join(tmpdir(), 'pure-skills-dist-'));
+  const write = (relative: string, content: string) => {
+    const full = path.join(dir, relative);
+    mkdirSync(path.dirname(full), { recursive: true });
+    writeFileSync(full, content);
+  };
+  write('index.html', fixtureHtml('<h1>Pure Skills</h1><p>pure-flow</p>'));
+  write('install/index.html', fixtureHtml('<h1>Install</h1><p>0xengr/pure-skills</p>'));
+  write('quickstart/index.html', fixtureHtml('<h1>Quickstart</h1><p>stops for plan approval</p>'));
+  write('workflow/index.html', fixtureHtml('<h1>Workflow</h1><p>Small-task shortcut</p>'));
+  write('example/index.html', fixtureHtml('<h1>Example</h1><p>Illustrative finished ship record</p>'));
+  write('404.html', fixtureHtml('<h1>Not found</h1>'));
+  for (const id of skillIds) {
+    write(`skills/${id}/index.html`, fixtureHtml(skillBody()));
+  }
+  write('_astro/site.css', 'body{}');
+  write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap-index.xml\n`);
+  const urls = ['/', '/install/', '/quickstart/', '/workflow/', '/example/', ...skillIds.map((id) => `/skills/${id}/`)];
+  write('sitemap-0.xml', `<urlset>${urls.map((url) => `<url><loc>${SITE_URL}${url}</loc></url>`).join('')}</urlset>`);
+  write('sitemap-index.xml', '<sitemapindex></sitemapindex>');
+  mutator?.(dir);
+  try {
+    return { dir, errors: collectDistErrors(dir) };
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+test('collectDistErrors accepts a complete dist fixture', () => {
+  const { errors } = makeDistFixture();
+  assert.deepEqual(errors, []);
+});
+
+test('collectDistErrors reports missing routes, metadata, and sitemap entries', () => {
+  const missingRoute = makeDistFixture((dir) => rmSync(path.join(dir, 'skills/pure-flow/index.html')));
+  assert.ok(missingRoute.errors.some((error: string) => error.includes('missing built page: skills/pure-flow/index.html')));
+
+  const missingMeta = makeDistFixture((dir) => {
+    const file = path.join(dir, 'example/index.html');
+    writeFileSync(file, readFileSync(file, 'utf8').replace(/<title>[^<]*<\/title>/, ''));
+  });
+  assert.ok(missingMeta.errors.some((error: string) => error.includes('missing <title>')));
+
+  const sitemapGap = makeDistFixture((dir) => {
+    const file = path.join(dir, 'sitemap-0.xml');
+    writeFileSync(file, readFileSync(file, 'utf8').replace(`${SITE_URL}/install/`, `${SITE_URL}/other/`));
+  });
+  assert.ok(sitemapGap.errors.some((error: string) => error.includes('sitemap: missing /install/')));
+
+  const missingRobots = makeDistFixture((dir) => rmSync(path.join(dir, 'robots.txt')));
+  assert.ok(missingRobots.errors.some((error: string) => error.includes('missing built file: robots.txt')));
 });

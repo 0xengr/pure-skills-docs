@@ -172,18 +172,20 @@ function extractScenarioPrompts(): Map<
     if (!heading) continue;
     const number = Number(heading[1]);
     const title = heading[2].trim();
-    let promptLine = -1;
-    let prompt = '';
+    let promptLine = 0;
+    const promptLines: string[] = [];
     for (let cursor = index + 1; cursor < lines.length; cursor += 1) {
       if (lines[cursor].startsWith('## ')) break;
-      const quote = lines[cursor].match(/^>\s?(.+)$/);
+      const quote = lines[cursor].match(/^>\s?(.*)$/);
       if (quote) {
-        promptLine = cursor + 1;
-        prompt = quote[1].trim();
+        if (!promptLine) promptLine = cursor + 1;
+        promptLines.push(quote[1].trim());
+      } else if (promptLines.length > 0) {
         break;
       }
     }
     if (!promptLine) continue;
+    const prompt = promptLines.join('\n');
     const skillId = SCENARIO_SKILL_BY_NUMBER[number];
     if (!skillId) continue;
     if (result.has(skillId)) {
@@ -231,8 +233,14 @@ function extractPaths(source: string, id: string, headings: Heading[]): SkillPat
       }
       headingIndex += 1;
     }
+    const candidates: string[] = [];
     for (const match of line.matchAll(/`([^`]+)`/g)) {
-      const token = match[1].trim();
+      candidates.push(match[1].trim());
+    }
+    for (const match of line.matchAll(/\[[^\]]*\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g)) {
+      candidates.push(match[1].split('#')[0].trim());
+    }
+    for (const token of candidates) {
       if (!isPathToken(token) || seen.has(token)) continue;
       seen.add(token);
       refs.push({
@@ -398,6 +406,10 @@ export function loadSkills(): Skill[] {
       nextSourceUrl: next.nextSourceUrl,
     };
   });
+}
+
+export function skillPageRoutes(): string[] {
+  return loadSkills().map((skill) => `/skills/${skill.id}/`);
 }
 
 export function getSkillGroups(): SkillGroup[] {

@@ -3,7 +3,7 @@ import { render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import DocsLayout from '../components/DocsLayout.astro';
 import { loadGuideFragment } from '../lib/content.ts';
-import { upstreamUrl } from '../lib/skills.ts';
+import { loadSkills, upstreamUrl } from '../lib/skills.ts';
 
 const agentEntry = await loadGuideFragment('install-agent');
 const agent = await render(agentEntry);
@@ -12,6 +12,7 @@ const manual = await render(manualEntry);
 const setupEntry = await loadGuideFragment('install-setup-guide');
 const setup = await render(setupEntry);
 const agentSetupUrl = upstreamUrl('docs/agent-setup.md');
+const skillCount = loadSkills().length;
 ---
 
 <BaseLayout
@@ -66,7 +67,7 @@ const agentSetupUrl = upstreamUrl('docs/agent-setup.md');
         </div>
         <p class="guide-note">
           The agent setup guide tells your agent how to detect its harness, install into the
-          project, verify all 11 skills, and ask before changing repository instructions.
+          project, verify {skillCount} skills, and ask before changing repository instructions.
         </p>
         <div class="prose">
           <setup.Content />

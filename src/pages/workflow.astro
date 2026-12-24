@@ -14,16 +14,17 @@ const plainRoute = (text: string) => text.replace(/`/g, '').replace(/\*\*/g, '')
 
 <BaseLayout
   title="Workflow"
-  description="Pure Skills workflow: three entry doors, four gates, the small-task shortcut, and routing rules generated from the pinned upstream repository."
+  description={`Pure Skills workflow: ${workflow.doors.length} entry doors, ${workflow.gates.length} gates, the small-task shortcut, and routing rules generated from the pinned upstream repository.`}
 >
   <DocsLayout>
     <article class="doc-page workflow-page">
       <header class="page-head doc-head">
         <p class="kicker">How it works</p>
-        <h1 class="page-title">Three doors, four gates</h1>
+        <h1 class="page-title">{workflow.doors.length} doors, {workflow.gates.length} gates</h1>
         <p class="page-intro">
-          Pure Skills routes a task through one of three entry doors and enforces four gates.
-          Every door, gate, and route on this page is generated from the pinned source files.
+          Pure Skills routes a task through one of {workflow.doors.length} entry doors and enforces{' '}
+          {workflow.gates.length} gates. Every door, gate, and route on this page is generated from
+          the pinned source files.
         </p>
       </header>
 

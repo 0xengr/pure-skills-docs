@@ -9,12 +9,14 @@ interface Props {
   title?: string;
   description?: string;
   noindex?: boolean;
+  noCanonical?: boolean;
 }
 
 const {
   title = '',
   description = 'Portable, end-to-end software delivery skills for any Agent Skills-compatible coding agent.',
   noindex = false,
+  noCanonical = false,
 } = Astro.props;
 
 const siteTitle = 'Pure Skills';
@@ -31,7 +33,7 @@ const canonical = new URL(normalizedPath, Astro.site).href;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {!noCanonical && <link rel="canonical" href={canonical} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     {noindex && <meta name="robots" content="noindex, follow" />}
 

@@ -143,7 +143,7 @@ export function collectDistErrors(distDir) {
 
   const text = (relative) => htmlToText(readFileSync(path.join(distDir, relative), 'utf8'));
   const requiredText = [
-    ['index.html', 'Three doors, four gates'],
+    ['index.html', 'pure-flow'],
     ['install/index.html', '0xengr/pure-skills'],
     ['quickstart/index.html', 'stops for plan approval'],
     ['workflow/index.html', 'Small-task shortcut'],

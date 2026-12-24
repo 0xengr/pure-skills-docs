@@ -7,6 +7,7 @@ import {
   UPSTREAM_COMMIT,
   getSkillGroups,
   loadSkills,
+  skillPageRoutes,
   upstreamUrl,
 } from '../src/lib/skills.ts';
 import { SKILL_SUMMARIES } from '../src/data/skill-summaries.ts';
@@ -85,6 +86,21 @@ test('extracts path references from each SKILL.md with source lines', () => {
   const grill = skills.find((skill) => skill.id === 'pure-grill');
   assert.ok(grill?.paths.some((ref) => ref.path === 'docs/specs/<slug>.md'));
   assert.ok(grill?.paths.some((ref) => ref.path === 'AGENTS.md'));
+
+  const build = skills.find((skill) => skill.id === 'pure-build');
+  assert.ok(build?.paths.some((ref) => ref.path === 'references/tdd-loop.md'));
+  const forge = skills.find((skill) => skill.id === 'pure-forge');
+  assert.ok(forge?.paths.some((ref) => ref.path === 'references/authoring-rules.md'));
+  assert.ok(forge?.paths.some((ref) => ref.path === 'references/pressure-tests.md'));
+});
+
+test('derives a static route for every skill', () => {
+  const routes = skillPageRoutes();
+  assert.equal(routes.length, 11);
+  assert.ok(routes.includes('/skills/pure-flow/'));
+  for (const skill of loadSkills()) {
+    assert.ok(routes.includes(`/skills/${skill.id}/`));
+  }
 });
 
 test('extracts explicit next skills and route-dependent flow destinations', () => {
