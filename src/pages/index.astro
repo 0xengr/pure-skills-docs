@@ -1,25 +1,128 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { getSkillGroups, loadSkills } from '../lib/skills.ts';
+import { loadWorkflow } from '../lib/workflow.ts';
+import { loadReadmeIntro } from '../lib/guides.ts';
+
+const intro = loadReadmeIntro();
+const workflow = loadWorkflow();
+const groups = getSkillGroups();
+const skills = loadSkills();
+const skillsById = new Map(skills.map((skill) => [skill.id, skill]));
 ---
 
 <BaseLayout>
   <section class="hero">
-    <p class="kicker">Documentation</p>
+    <p class="kicker">Agent Skills · software delivery</p>
     <h1>Pure Skills</h1>
-    <p class="hero-lead">
-      Portable, end-to-end software delivery skills for any Agent Skills–compatible coding agent.
+    <p class="hero-lead">{intro.lead}</p>
+    <p class="home-stats">
+      <span class="tag">{skills.length} skills</span>
+      <span class="tag">{workflow.doors.length} doors</span>
+      <span class="tag">{workflow.gates.length} gates</span>
+      <a class="source-link" href={intro.sourceUrl} target="_blank" rel="noopener noreferrer">
+        Source ↗
+      </a>
     </p>
     <div class="hero-actions">
       <a class="btn btn-primary" href="/install/">Install</a>
       <a class="btn" href="/quickstart/">Quickstart</a>
+      <a class="btn" href="/workflow/">Workflow</a>
     </div>
   </section>
 
   <section class="section">
-    <div class="prose">
-      <h2>Source of truth</h2>
-      <p>This page is the walking skeleton. Content pages are generated from the pinned upstream repository.</p>
-      <pre class="astro-code"><code>npx skills add 0xengr/pure-skills --list</code></pre>
+    <div class="section-head">
+      <div class="section-heading">
+        <span class="section-index">01</span>
+        <h2 class="section-title">Three doors, four gates</h2>
+      </div>
+      <a class="section-link" href="/workflow/">Open workflow →</a>
+    </div>
+    <div class="door-grid">
+      {
+        workflow.doors.map((door) => (
+          <article class="doc-card">
+            <h3>{door.title}</h3>
+            <p>{door.description}</p>
+            <ol class="door-steps">
+              {door.steps.map((step) => (
+                <li>
+                  <a href={`/skills/${step}/`}>{step}</a>
+                </li>
+              ))}
+            </ol>
+          </article>
+        ))
+      }
+    </div>
+    <div class="gate-grid home-gates">
+      {
+        workflow.gates.map((gate, index) => (
+          <article class="doc-card gate-card">
+            <p class="gate-number">Gate {String(index + 1).padStart(2, '0')}</p>
+            <h3>{gate.title}</h3>
+            <p>{gate.description}</p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div class="section-heading">
+        <span class="section-index">02</span>
+        <h2 class="section-title">The 11 skills</h2>
+      </div>
+      <a class="section-link" href="/workflow/">See how they route →</a>
+    </div>
+    {
+      groups.map((group) => (
+        <div class="home-group">
+          <p class="home-group-title">{group.title}</p>
+          {group.description && <p class="home-group-desc">{group.description}</p>}
+          <div class="home-skill-grid">
+            {group.skills
+              .map((id) => skillsById.get(id))
+              .filter((skill): skill is NonNullable<typeof skill> => Boolean(skill))
+              .map((skill) => (
+                <a class="skill-card" href={`/skills/${skill.id}/`}>
+                  <span class="skill-card-name">{skill.id}</span>
+                  <span class="skill-card-desc">{skill.description}</span>
+                  <span class="skill-card-meta">
+                    v{skill.version} · {skill.license}
+                  </span>
+                </a>
+              ))}
+          </div>
+        </div>
+      ))
+    }
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div class="section-heading">
+        <span class="section-index">03</span>
+        <h2 class="section-title">See it run</h2>
+      </div>
+      <a class="section-link" href="/example/">Read the worked example →</a>
+    </div>
+    <div class="contact-card">
+      <div>
+        <h2>From empty directory to production</h2>
+        <p>
+          Follow the README's greenfield URL-shortener walkthrough through routing, spec approval,
+          plan approval, build, verification, review, security, and ship.
+        </p>
+      </div>
+      <div class="contact-actions">
+        <a class="btn btn-primary" href="/example/">Worked example</a>
+        <a class="btn" href="https://github.com/0xengr/pure-skills" target="_blank" rel="noopener noreferrer">
+          GitHub ↗
+        </a>
+      </div>
     </div>
   </section>
 </BaseLayout>

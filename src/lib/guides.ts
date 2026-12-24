@@ -167,6 +167,64 @@ function quickstartEntries(): GuideEntry[] {
   ];
 }
 
+function exampleEntries(): GuideEntry[] {
+  const example = sectionAt(
+    'README.md',
+    '1. Greenfield: empty directory → production via the router',
+    3,
+  );
+  return [
+    {
+      id: 'example-greenfield',
+      title: example.heading,
+      markdown: rewriteRelativeLinks(example.body, ''),
+      sourceUrl: upstreamUrl('README.md', example.headingLine),
+    },
+  ];
+}
+
+export interface ExampleLink {
+  title: string;
+  sourceUrl: string;
+}
+
+export function loadOtherExampleLinks(): ExampleLink[] {
+  const lines = read('README.md').split('\n');
+  const start = lines.findIndex((line) => line === '## Worked examples');
+  if (start < 0) throw new Error('README: missing Worked examples section');
+  const links: ExampleLink[] = [];
+  for (let index = start + 1; index < lines.length; index += 1) {
+    const line = lines[index];
+    if (line.startsWith('## ')) break;
+    const heading = line.match(/^### (.+)$/);
+    if (heading && !heading[1].startsWith('1. ')) {
+      links.push({
+        title: heading[1].trim(),
+        sourceUrl: upstreamUrl('README.md', index + 1),
+      });
+    }
+  }
+  if (links.length === 0) throw new Error('README: no other worked examples found');
+  return links;
+}
+
+export function loadReadmeIntro(): { lead: string; sourceUrl: string } {
+  const lines = read('README.md').split('\n');
+  const heading = lines.findIndex((line) => line.startsWith('# '));
+  if (heading < 0) throw new Error('README: missing H1');
+  const start = lines.findIndex((line, index) => index > heading && line.trim() !== '');
+  if (start < 0) throw new Error('README: missing intro paragraph');
+  const paragraph: string[] = [];
+  for (let index = start; index < lines.length; index += 1) {
+    if (!lines[index].trim()) break;
+    paragraph.push(lines[index].trim());
+  }
+  return {
+    lead: paragraph.join(' '),
+    sourceUrl: upstreamUrl('README.md', start + 1),
+  };
+}
+
 export function loadGuideEntries(): GuideEntry[] {
-  return [...installEntries(), ...quickstartEntries()];
+  return [...installEntries(), ...quickstartEntries(), ...exampleEntries()];
 }

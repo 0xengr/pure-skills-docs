@@ -1504,6 +1504,138 @@ html.dark[data-accent="blue"] {
     color: var(--accent);
   }
 
+  /* Home ------------------------------------------------------------------- */
+
+  .home-stats {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 18px 0 0;
+    font-size: 12px;
+  }
+
+  .home-stats .source-link {
+    margin-left: 4px;
+    font-size: 11.5px;
+  }
+
+  .home-gates {
+    margin-top: 12px;
+  }
+
+  .home-group + .home-group {
+    margin-top: 28px;
+  }
+
+  .home-group-title {
+    margin: 0;
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .home-group-desc {
+    margin: 4px 0 12px;
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  .home-group-title + .home-skill-grid {
+    margin-top: 12px;
+  }
+
+  .home-skill-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  @media (min-width: 760px) {
+    .home-skill-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .skill-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 18px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: inherit;
+    text-decoration: none;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+
+  .skill-card:hover {
+    border-color: var(--accent);
+    background: var(--panel);
+  }
+
+  .skill-card-name {
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .skill-card:hover .skill-card-name {
+    color: var(--accent);
+  }
+
+  .skill-card-desc {
+    color: var(--text);
+    font-size: 12.5px;
+    line-height: 1.65;
+  }
+
+  .skill-card-meta {
+    margin-top: auto;
+    padding-top: 8px;
+    border-top: 1px dashed var(--line);
+    color: var(--subtle);
+    font-size: 11px;
+  }
+
+  .contact-card {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 26px;
+    background: var(--panel);
+    border: 1px solid var(--line-strong);
+  }
+
+  .contact-card h2 {
+    margin: 0 0 6px;
+    color: var(--ink);
+    font-size: clamp(18px, 2.2vw, 23px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+  }
+
+  .contact-card p {
+    margin: 0;
+    max-width: 54ch;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.65;
+  }
+
+  .contact-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;

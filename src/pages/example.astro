@@ -1,0 +1,68 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import DocsLayout from '../components/DocsLayout.astro';
+import { loadGuideFragment } from '../lib/content.ts';
+import { loadOtherExampleLinks } from '../lib/guides.ts';
+
+const exampleEntry = await loadGuideFragment('example-greenfield');
+const example = await render(exampleEntry);
+const otherExamples = loadOtherExampleLinks();
+---
+
+<BaseLayout
+  title="Worked example"
+  description="Greenfield URL-shortener walkthrough from the Pure Skills README, from pure-flow routing to the illustrative ship record."
+>
+  <DocsLayout>
+    <article class="doc-page guide-page">
+      <header class="page-head doc-head">
+        <p class="kicker">Worked example</p>
+        <h1 class="page-title">Empty directory to production</h1>
+        <p class="page-intro">
+          The README's greenfield URL-shortener walkthrough, from routing through ship. The sample
+          ship record is labelled illustrative in the source.
+        </p>
+      </header>
+
+      <section class="doc-section">
+        <div class="doc-section-head">
+          <span class="doc-section-index">01</span>
+          <h2>{exampleEntry.data.title}</h2>
+        </div>
+        <div class="prose">
+          <example.Content />
+        </div>
+        <p class="source-note">
+          <a href={exampleEntry.data.sourceUrl} target="_blank" rel="noopener noreferrer">
+            README source ↗
+          </a>
+        </p>
+      </section>
+
+      <section class="doc-section">
+        <div class="doc-section-head">
+          <span class="doc-section-index">02</span>
+          <h2>Other examples in the README</h2>
+        </div>
+        <p class="guide-note">
+          These are linked to their README headings rather than copied onto separate pages.
+        </p>
+        <div class="next-list">
+          {
+            otherExamples.map((link) => (
+              <a class="next-chip" href={link.sourceUrl} target="_blank" rel="noopener noreferrer">
+                {link.title} ↗
+              </a>
+            ))
+          }
+        </div>
+      </section>
+
+      <footer class="skill-footer">
+        <a class="btn btn-primary" href="/quickstart/">Back to Quickstart</a>
+        <a class="btn" href="/workflow/">See the workflow</a>
+      </footer>
+    </article>
+  </DocsLayout>
+</BaseLayout>
