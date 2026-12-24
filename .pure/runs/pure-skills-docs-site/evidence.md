@@ -1,9 +1,9 @@
 # Evidence: pure-skills-docs-site
 
 Verdict: Verified
-Commit: 3b8feb4
-Date (UTC): 2026-12-24T22:53:30Z
-Claim: S1–S6 complete: all routes, generated content, theme, accessibility, dist checks (fresh checks + browser QA)
+Commit: 276483c
+Date (UTC): 2026-12-24T23:04:20Z
+Claim: S1–S6 complete and review fixes verified; release candidate ready for ship gate
 Verifier: same context
 
 ## Acceptance criteria
@@ -147,3 +147,13 @@ Verification:
 - Screenshots inspected: `/tmp/opencode/shots/` (home/install/quickstart/workflow/example/skill pages, dark mode, mobile)
 
 Commit: `3b8feb4e2c2a76c5cd87beb4b297051eb0949e95`
+
+## Review fix verification — e7403f1 / ade44dd / 276483c
+
+- `tests/skills.test.ts` now asserts Markdown-linked reference paths and shared `skillStaticPaths()` route generation; `src/pages/skills/[id].astro` uses `skillStaticPaths()`.
+- `tests/template-facts.test.ts` scans all page templates + Footer/Header for hard-coded counts/pins.
+- `tests/design-contrast.test.ts` guards skip-link/selection/button contrast tokens; `tests/dist.test.ts` exercises `collectDistErrors` on synthetic dist fixtures.
+- `pnpm test` → 44 tests, 44 pass; `pnpm check` → 0 errors; `pnpm build` → 17 pages; `pnpm check:dist` → `Dist check passed: 17 HTML files verified.`
+- Browser QA re-run after fixes → `Browser QA: all checks passed`.
+- Local production smoke (`node scripts/smoke-production.mjs http://127.0.0.1:4322`) → `Production smoke check passed: 21 checks ... (pinned 9681a90)`.
+- Independent re-review (`review.md`) verdict: APPROVE / 0 Critical / 0 Required after final route fix.

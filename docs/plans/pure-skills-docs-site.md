@@ -119,7 +119,7 @@ Build the Pure Skills documentation site as a static Astro 7 / Tailwind v4 site 
 - Write first tests: production smoke script checks routes/content; exercise against local preview first.
 - Verification: `vercel --prod` after approval → smoke script against production passes.
 - Risks / rollback: name taken or upload misses submodule → stop/fix; rollback to previous deployment.
-- Status: todo
+- Status: in-progress
 
 ## Dependency edges
 
