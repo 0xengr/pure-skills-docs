@@ -68,14 +68,14 @@ Build the Pure Skills documentation site as a static Astro 7 / Tailwind v4 site 
 - Areas/files: guide helpers, install route, quickstart route, `tests/guides.test.ts`.
 - Interfaces: rendered markdown/code snippets from `README.md` and `docs/agent-setup.md`.
 - Acceptance criteria:
-  - [ ] Install page includes agent setup prompt and manual `skills` commands verbatim
-  - [ ] Quickstart walks install → task → spec approval → plan approval using README content
-  - [ ] Commands extracted from source; highlighted with accent-aware Shiki
-  - [ ] Missing source sections fail tests
+  - [x] Install page includes agent setup prompt and manual `skills` commands verbatim
+  - [x] Quickstart walks install → task → spec approval → plan approval using README content
+  - [x] Commands extracted from source; highlighted with accent-aware Shiki
+  - [x] Missing source sections fail tests
 - Write first tests: compare extracted snippets to upstream; assert quickstart steps/links; fail first.
 - Verification: `pnpm test`, `pnpm check`, `pnpm build`; check install/quickstart output.
 - Risks / rollback: upstream wording changes caught by tests.
-- Status: todo
+- Status: done
 
 ### S5 — Home and worked example
 - Depends on: S4

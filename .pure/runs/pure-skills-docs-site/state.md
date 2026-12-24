@@ -2,7 +2,7 @@
 
 Spec: docs/specs/pure-skills-docs-site.md
 Plan: docs/plans/pure-skills-docs-site.md
-Commit: cebdce9
+Commit: e0ba356
 Gate: evidence
 Status: active
 Pending decision: none

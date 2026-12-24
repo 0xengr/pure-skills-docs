@@ -1,9 +1,9 @@
 # Evidence: pure-skills-docs-site
 
 Verdict: Verified
-Commit: cebdce9
-Date (UTC): 2026-12-24T22:39:54Z
-Claim: S1–S3 complete: skeleton, skill pages, workflow page (fresh checks)
+Commit: e0ba356
+Date (UTC): 2026-12-24T22:43:11Z
+Claim: S1–S4 complete: skeleton, skill pages, workflow, install + quickstart (fresh checks)
 Verifier: same context
 
 ## Acceptance criteria
@@ -94,3 +94,19 @@ Verification:
 - `dist/workflow/index.html` contains doors/gates headings, small-task shortcut, explorer link → `S3 smoke checks: OK`; fresh run after commit → `S3 fresh verification: OK`
 
 Commit: `cebdce90c1dc53c65b0183ab99cab58a225b2259`
+
+## Slice build evidence — S4
+
+Red:
+
+- Added `tests/guides.test.ts` before `src/lib/guides.ts`; failed on missing module.
+- Implemented extraction from README + `docs/agent-setup.md`; fixed section parser to ignore headings inside fenced code blocks; targeted tests → 5 pass / 0 fail.
+
+Verification:
+
+- `pnpm test` → 32 tests, 32 pass, 0 fail
+- `pnpm check` → 0 errors, 0 warnings, 0 hints
+- `pnpm build` → 15 pages built including `/install/` and `/quickstart/`
+- Built install has highlighted bash block and pinned agent-setup links; quickstart has verbatim task and gate stops → `S4 fresh verification: OK`
+
+Commit: `e0ba3568724f6256e0f2a151c7ddbce5998118d5`
