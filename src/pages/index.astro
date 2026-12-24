@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout>
+  <section class="hero">
+    <p class="kicker">Documentation</p>
+    <h1>Pure Skills</h1>
+    <p class="hero-lead">
+      Portable, end-to-end software delivery skills for any Agent Skills–compatible coding agent.
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="/install/">Install</a>
+      <a class="btn" href="/quickstart/">Quickstart</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="prose">
+      <h2>Source of truth</h2>
+      <p>This page is the walking skeleton. Content pages are generated from the pinned upstream repository.</p>
+      <pre class="astro-code"><code>npx skills add 0xengr/pure-skills --list</code></pre>
+    </div>
+  </section>
+</BaseLayout>

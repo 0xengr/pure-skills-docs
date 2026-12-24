@@ -1,0 +1,59 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import ThemeControl from '../components/ThemeControl.astro';
+import { buildThemeBootScript } from '../lib/theme';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = '',
+  description = 'Portable, end-to-end software delivery skills for any Agent Skills-compatible coding agent.',
+} = Astro.props;
+
+const siteTitle = 'Pure Skills';
+const pageTitle = title ? `${title} — ${siteTitle}` : `${siteTitle} — portable software delivery skills`;
+const rawPath = Astro.url.pathname;
+const normalizedPath = rawPath.endsWith('/') ? rawPath : `${rawPath}/`;
+const canonical = new URL(normalizedPath, Astro.site).href;
+---
+
+<!doctype html>
+<html lang="en" data-accent="orange">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+    <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light dark" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={siteTitle} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+
+    <script is:inline set:html={buildThemeBootScript()}></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header />
+    <main id="main" class="container-x">
+      <slot />
+    </main>
+    <Footer />
+    <ThemeControl />
+  </body>
+</html>

@@ -1,0 +1,158 @@
+---
+import { ACCENTS } from '../lib/theme';
+
+const ACCENT_LABELS = {
+  orange: 'Orange accent',
+  green: 'Green accent',
+  blue: 'Blue accent',
+} as const;
+---
+
+<div class="theme-control" role="group" aria-label="Appearance">
+  <button
+    type="button"
+    class="theme-toggle"
+    data-theme-toggle
+    aria-label="Toggle color theme"
+    title="Toggle color theme"
+  >
+    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="4"></circle>
+      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+    </svg>
+    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path>
+    </svg>
+  </button>
+
+  <div class="accent-options" role="group" aria-label="Accent color">
+    {
+      ACCENTS.map((accent) => (
+        <button
+          type="button"
+          class:list={['accent-swatch', `accent-swatch--${accent}`]}
+          data-accent-option={accent}
+          aria-label={ACCENT_LABELS[accent]}
+          title={ACCENT_LABELS[accent]}
+          aria-pressed={accent === 'orange' ? 'true' : 'false'}
+        >
+          <span class="accent-swatch-dot" aria-hidden="true"></span>
+        </button>
+      ))
+    }
+  </div>
+</div>
+
+<script>
+  import {
+    createAccentControl,
+    createThemeControl,
+    isAccent,
+  } from '../lib/theme';
+
+  type ViewTransitionLike = {
+    ready: Promise<void>;
+    finished: Promise<void>;
+  };
+  type DocumentWithViewTransition = Document & {
+    startViewTransition?: (callback: () => void) => ViewTransitionLike;
+  };
+
+  const root = document.documentElement;
+  const toggles = Array.from(
+    document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]'),
+  );
+  const accentToggles = Array.from(
+    document.querySelectorAll<HTMLButtonElement>('[data-accent-option]'),
+  );
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const storage = {
+    setItem(key: string, value: string) {
+      window.localStorage.setItem(key, value);
+    },
+  };
+  const theme = createThemeControl({
+    root,
+    storage,
+    toggles,
+  });
+  const accent = createAccentControl({
+    root,
+    storage,
+    toggles: accentToggles,
+  });
+  let isTransitioning = false;
+
+  function applyWithFallback(next: 'dark' | 'light') {
+    if (!reduceMotion.matches) {
+      root.classList.add('theme-transition');
+      theme.set(next);
+      window.setTimeout(() => root.classList.remove('theme-transition'), 420);
+    } else {
+      theme.set(next);
+    }
+  }
+
+  async function toggleTheme(button: HTMLButtonElement) {
+    if (isTransitioning) return;
+
+    const next = theme.next();
+    const doc = document as DocumentWithViewTransition;
+
+    if (reduceMotion.matches || typeof doc.startViewTransition !== 'function') {
+      applyWithFallback(next);
+      return;
+    }
+
+    const rect = button.getBoundingClientRect();
+    const x = rect.left + rect.width / 2;
+    const y = rect.top + rect.height / 2;
+    const maxRadius = Math.hypot(
+      Math.max(x, window.innerWidth - x),
+      Math.max(y, window.innerHeight - y),
+    );
+
+    isTransitioning = true;
+    root.classList.add('theme-vt');
+    const transition = doc.startViewTransition(() => theme.set(next));
+
+    try {
+      await transition.ready;
+      root.animate(
+        {
+          clipPath: [
+            `circle(0px at ${x}px ${y}px)`,
+            `circle(${maxRadius}px at ${x}px ${y}px)`,
+          ],
+        },
+        {
+          duration: 560,
+          easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+          pseudoElement: '::view-transition-new(root)',
+        },
+      );
+      await transition.finished;
+    } catch {
+      /* transition was skipped or interrupted — theme is already applied */
+    } finally {
+      root.classList.remove('theme-vt');
+      isTransitioning = false;
+    }
+  }
+
+  toggles.forEach((toggle) => {
+    toggle.addEventListener('click', () => {
+      void toggleTheme(toggle);
+    });
+  });
+
+  accentToggles.forEach((toggle) => {
+    toggle.addEventListener('click', () => {
+      const value = toggle.getAttribute('data-accent-option');
+      if (isAccent(value)) accent.set(value);
+    });
+  });
+
+  theme.sync();
+  accent.sync();
+</script>

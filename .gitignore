@@ -1,0 +1,25 @@
+# build output
+dist/
+# generated types
+.astro/
+# dependencies
+node_modules/
+# logs
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+# environment
+.env
+.env.*
+!.env.example
+# Vercel
+.vercel/
+# run scratch
+*.tmp
+# macOS
+.DS_Store
+# editors
+.vscode/
+.idea/
+*.swp
