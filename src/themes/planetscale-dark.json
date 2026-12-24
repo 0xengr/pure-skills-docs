@@ -8,7 +8,7 @@
   "tokenColors": [
     {
       "scope": ["comment", "punctuation.definition.comment"],
-      "settings": { "foreground": "#818181", "fontStyle": "italic" }
+      "settings": { "foreground": "#8C8C8C", "fontStyle": "italic" }
     },
     {
       "scope": ["keyword", "storage", "storage.type", "storage.modifier", "keyword.control", "keyword.operator.new", "keyword.operator.expression", "keyword.declaration", "keyword.control.flow", "keyword.control.import", "keyword.control.export"],

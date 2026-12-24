@@ -3,15 +3,18 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import ThemeControl from '../components/ThemeControl.astro';
 import { buildThemeBootScript } from '../lib/theme';
+import '../styles/global.css';
 
 interface Props {
   title?: string;
   description?: string;
+  noindex?: boolean;
 }
 
 const {
   title = '',
   description = 'Portable, end-to-end software delivery skills for any Agent Skills-compatible coding agent.',
+  noindex = false,
 } = Astro.props;
 
 const siteTitle = 'Pure Skills';
@@ -30,6 +33,7 @@ const canonical = new URL(normalizedPath, Astro.site).href;
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {noindex && <meta name="robots" content="noindex, follow" />}
 
     <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)" />

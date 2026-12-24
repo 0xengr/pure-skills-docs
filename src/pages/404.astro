@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Page not found" description="The page you requested does not exist on the Pure Skills documentation site." noindex>
+  <section class="not-found">
+    <p class="kicker">Error</p>
+    <p class="not-found-code">404</p>
+    <h1 class="page-title">Page not found</h1>
+    <p class="not-found-text">
+      That page is not part of the Pure Skills documentation. Try the home page, install guide,
+      workflow map, or one of the skill pages.
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="/">Home</a>
+      <a class="btn" href="/workflow/">Workflow</a>
+      <a class="btn" href="/install/">Install</a>
+    </div>
+  </section>
+</BaseLayout>

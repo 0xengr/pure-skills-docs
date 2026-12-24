@@ -15,6 +15,7 @@ pnpm dev       # local dev at http://localhost:4321
 pnpm test      # node test suite
 pnpm check     # astro check / TypeScript
 pnpm build     # static build to dist/
+pnpm check:dist # verify built routes, links, metadata, sitemap
 pnpm preview   # preview built site
 ```
 

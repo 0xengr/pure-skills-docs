@@ -18,7 +18,7 @@
 - Typecheck: `pnpm check`
 - Build: `pnpm build`
 - Preview: `pnpm preview`
-- Dist checks: `node scripts/check-dist.mjs` (added in S6)
+- Dist checks: `pnpm check:dist`
 
 ## Docs
 

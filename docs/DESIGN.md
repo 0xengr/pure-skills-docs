@@ -15,6 +15,7 @@
 - Build-time modules read `skills/*/SKILL.md`, `README.md`, `docs/agent-setup.md`, `docs/design.md`, `skills.sh.json`, `tests/scenarios.md`.
 - Pages render generated or extracted content; editorial summaries live in one metadata file and are anchor-validated.
 - `src/styles/global.css` owns tokens/tokens/components; theme contract lives in `src/lib/theme.ts`; `ThemeControl.astro` is the UI adapter.
+- Accessibility additions on top of the portfolio palette: `--accent-text` (AA-contrast accent text per mode/accent) and `--accent-contrast` (button label on accent fills); muted/subtle text uses `--muted` for AA contrast. Light Shiki token colors were darkened to AA contrast while keeping the same hue families; keyword tokens still follow `--accent-text`.
 
 ## Data and state
 

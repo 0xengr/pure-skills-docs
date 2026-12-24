@@ -8,7 +8,7 @@
   "tokenColors": [
     {
       "scope": ["comment", "punctuation.definition.comment"],
-      "settings": { "foreground": "#818181", "fontStyle": "italic" }
+      "settings": { "foreground": "#616161", "fontStyle": "italic" }
     },
     {
       "scope": ["keyword", "storage", "storage.type", "storage.modifier", "keyword.control", "keyword.operator.new", "keyword.operator.expression", "keyword.declaration", "keyword.control.flow", "keyword.control.import", "keyword.control.export"],
@@ -24,19 +24,19 @@
     },
     {
       "scope": ["support.function.builtin", "support.function", "keyword.other.special-method", "meta.function-call.generic.python", "support.type.builtin"],
-      "settings": { "foreground": "#0B6EC5" }
+      "settings": { "foreground": "#095A9F" }
     },
     {
       "scope": ["string", "string.quoted", "string.template", "string.regexp", "punctuation.definition.string"],
-      "settings": { "foreground": "#13862E" }
+      "settings": { "foreground": "#0F6B25" }
     },
     {
       "scope": ["constant.numeric", "constant.language", "constant.character", "constant.other", "support.constant", "variable.other.constant", "variable.other.enummember"],
-      "settings": { "foreground": "#D92038" }
+      "settings": { "foreground": "#B91C1C" }
     },
     {
       "scope": ["variable.parameter", "variable.other", "variable.other.readwrite", "variable.language", "meta.definition.variable", "entity.name.variable", "support.type.property-name", "variable.other.object.property"],
-      "settings": { "foreground": "#A78103" }
+      "settings": { "foreground": "#7A5C00" }
     },
     {
       "scope": ["punctuation", "meta.brace", "keyword.operator", "keyword.operator.assignment", "keyword.operator.comparison", "keyword.operator.logical", "keyword.operator.arithmetic", "storage.type.function.arrow"],
@@ -52,15 +52,15 @@
     },
     {
       "scope": ["markup.inserted"],
-      "settings": { "foreground": "#13862E" }
+      "settings": { "foreground": "#0F6B25" }
     },
     {
       "scope": ["markup.deleted"],
-      "settings": { "foreground": "#D92038" }
+      "settings": { "foreground": "#B91C1C" }
     },
     {
       "scope": ["invalid"],
-      "settings": { "foreground": "#D92038" }
+      "settings": { "foreground": "#B91C1C" }
     }
   ]
 }

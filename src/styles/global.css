@@ -29,6 +29,8 @@
   --accent-dark: #d9480f;
   --accent-soft: #ffe8d8;
   --accent-ring: rgba(243, 88, 21, 0.35);
+  --accent-text: #b23c0a;
+  --accent-contrast: #000000;
 }
 
 html.dark {
@@ -56,6 +58,8 @@ html.dark {
   --accent-dark: #ff6a2b;
   --accent-soft: #3c1403;
   --accent-ring: rgba(243, 88, 21, 0.35);
+  --accent-text: #f35815;
+  --accent-contrast: #111111;
 }
 
 html[data-accent="green"] {
@@ -63,6 +67,8 @@ html[data-accent="green"] {
   --accent-dark: #0f6b25;
   --accent-soft: #dff5e4;
   --accent-ring: rgba(19, 134, 46, 0.35);
+  --accent-text: #0f6b25;
+  --accent-contrast: #ffffff;
 }
 
 html.dark[data-accent="green"] {
@@ -70,6 +76,8 @@ html.dark[data-accent="green"] {
   --accent-dark: #8ee9a2;
   --accent-soft: #12301c;
   --accent-ring: rgba(117, 219, 140, 0.35);
+  --accent-text: #75db8c;
+  --accent-contrast: #111111;
 }
 
 html[data-accent="blue"] {
@@ -77,6 +85,8 @@ html[data-accent="blue"] {
   --accent-dark: #095a9f;
   --accent-soft: #dceefb;
   --accent-ring: rgba(11, 110, 197, 0.35);
+  --accent-text: #095a9f;
+  --accent-contrast: #ffffff;
 }
 
 html.dark[data-accent="blue"] {
@@ -84,6 +94,8 @@ html.dark[data-accent="blue"] {
   --accent-dark: #90d4fb;
   --accent-soft: #102b3f;
   --accent-ring: rgba(115, 199, 249, 0.35);
+  --accent-text: #73c7f9;
+  --accent-contrast: #111111;
 }
 
 @theme inline {
@@ -234,7 +246,7 @@ html.dark[data-accent="blue"] {
   }
 
   .brand .brand-mark {
-    color: var(--accent);
+    color: var(--accent-text);
   }
 
   .brand-cursor {
@@ -274,11 +286,11 @@ html.dark[data-accent="blue"] {
   }
 
   .nav-link:hover {
-    color: var(--accent);
+    color: var(--accent-text);
   }
 
   .nav-link[aria-current="page"] {
-    color: var(--accent);
+    color: var(--accent-text);
     border-bottom-color: var(--accent);
   }
 
@@ -315,7 +327,7 @@ html.dark[data-accent="blue"] {
   .mobile-nav summary:hover,
   .mobile-nav[open] summary {
     border-color: var(--accent);
-    color: var(--accent);
+    color: var(--accent-text);
   }
 
   .mobile-nav-panel {
@@ -341,7 +353,7 @@ html.dark[data-accent="blue"] {
   .mobile-nav-panel a:hover,
   .mobile-nav-panel a[aria-current="page"] {
     background: var(--panel);
-    color: var(--accent);
+    color: var(--accent-text);
   }
 
   @media (min-width: 768px) {
@@ -374,7 +386,7 @@ html.dark[data-accent="blue"] {
 
   .theme-toggle:hover {
     border-color: var(--accent);
-    color: var(--accent);
+    color: var(--accent-text);
     background: var(--panel);
   }
 
@@ -498,24 +510,24 @@ html.dark[data-accent="blue"] {
 
   .btn:hover {
     border-color: var(--accent);
-    color: var(--accent);
+    color: var(--accent-text);
   }
 
   .btn-primary {
     background: var(--accent);
     border-color: var(--accent);
-    color: #ffffff;
+    color: var(--accent-contrast);
   }
 
   .btn-primary:hover {
     background: var(--accent-dark);
     border-color: var(--accent-dark);
-    color: #ffffff;
+    color: var(--accent-contrast);
   }
 
   .tag {
     display: inline-block;
-    color: var(--subtle);
+    color: var(--muted);
     font-size: 11px;
     line-height: 1.5;
     white-space: nowrap;
@@ -545,7 +557,7 @@ html.dark[data-accent="blue"] {
   }
 
   .text-link:hover {
-    color: var(--accent);
+    color: var(--accent-text);
   }
 
   /* Hero and section headings ----------------------------------------------- */
@@ -566,7 +578,7 @@ html.dark[data-accent="blue"] {
     align-items: center;
     gap: 8px;
     margin: 0;
-    color: var(--accent);
+    color: var(--accent-text);
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.14em;
@@ -667,7 +679,7 @@ html.dark[data-accent="blue"] {
   }
 
   .section-index {
-    color: var(--accent);
+    color: var(--accent-text);
     font-size: 12px;
     font-weight: 700;
     letter-spacing: 0.08em;
@@ -695,7 +707,7 @@ html.dark[data-accent="blue"] {
   }
 
   .section-link:hover {
-    color: var(--accent);
+    color: var(--accent-text);
   }
 
   /* Prose ------------------------------------------------------------------- */
@@ -762,7 +774,7 @@ html.dark[data-accent="blue"] {
   }
 
   .prose a:hover {
-    color: var(--accent);
+    color: var(--accent-text);
   }
 
   .prose strong {
@@ -786,7 +798,7 @@ html.dark[data-accent="blue"] {
   }
 
   .prose li::marker {
-    color: var(--accent);
+    color: var(--accent-text);
   }
 
   .prose blockquote {
@@ -843,7 +855,7 @@ html.dark[data-accent="blue"] {
 
   /* Shiki keyword tokens use #F35815 in both bundled themes; follow the live accent. */
   html[data-accent] .prose pre.astro-code .line span[style*="#F35815"] {
-    color: var(--accent) !important;
+    color: var(--accent-text) !important;
   }
 
   .prose pre.astro-code code {
@@ -879,7 +891,7 @@ html.dark[data-accent="blue"] {
 
   .prose figcaption {
     margin-top: 8px;
-    color: var(--subtle);
+    color: var(--muted);
     font-size: 12px;
   }
 
@@ -888,7 +900,7 @@ html.dark[data-accent="blue"] {
   .site-footer {
     padding: 30px 0 38px;
     border-top: 1px solid var(--line);
-    color: var(--subtle);
+    color: var(--muted);
     font-size: 12px;
     line-height: 1.7;
   }
@@ -908,13 +920,13 @@ html.dark[data-accent="blue"] {
   }
 
   .footer-brand .brand-mark {
-    color: var(--accent);
+    color: var(--accent-text);
   }
 
   .footer-note {
     margin: 4px 0 0;
     max-width: 52ch;
-    color: var(--subtle);
+    color: var(--muted);
   }
 
   .footer-links {
@@ -931,7 +943,7 @@ html.dark[data-accent="blue"] {
   }
 
   .footer-links a:hover {
-    color: var(--accent);
+    color: var(--accent-text);
   }
 
   .footer-bottom {
@@ -954,7 +966,7 @@ html.dark[data-accent="blue"] {
   }
 
   .footer-bottom a:hover {
-    color: var(--accent);
+    color: var(--accent-text);
   }
 
   /* 404 & misc -------------------------------------------------------------- */
@@ -988,7 +1000,7 @@ html.dark[data-accent="blue"] {
   }
 
   .mono-muted {
-    color: var(--subtle);
+    color: var(--muted);
   }
 
   /* Docs layout & skill pages ------------------------------------------------ */
@@ -1057,7 +1069,7 @@ html.dark[data-accent="blue"] {
 
   .docs-nav-title {
     margin: 0 0 6px;
-    color: var(--subtle);
+    color: var(--muted);
     font-size: 10.5px;
     font-weight: 700;
     letter-spacing: 0.12em;
@@ -1087,13 +1099,13 @@ html.dark[data-accent="blue"] {
 
   .docs-nav-list a:hover {
     background: var(--panel);
-    color: var(--accent);
+    color: var(--accent-text);
   }
 
   .docs-nav-list a[aria-current="page"] {
     border-left-color: var(--accent);
     background: var(--panel);
-    color: var(--accent);
+    color: var(--accent-text);
     font-weight: 600;
   }
 
@@ -1128,7 +1140,7 @@ html.dark[data-accent="blue"] {
   }
 
   .source-link:hover {
-    color: var(--accent);
+    color: var(--accent-text);
   }
 
   .skill-blocks {
@@ -1151,7 +1163,7 @@ html.dark[data-accent="blue"] {
   }
 
   .skill-block-index {
-    color: var(--accent);
+    color: var(--accent-text);
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.08em;
@@ -1173,7 +1185,7 @@ html.dark[data-accent="blue"] {
 
   .skill-block .source-note {
     margin-top: 10px;
-    color: var(--subtle);
+    color: var(--muted);
     font-size: 11.5px;
   }
 
@@ -1183,7 +1195,7 @@ html.dark[data-accent="blue"] {
   }
 
   .source-note a:hover {
-    color: var(--accent);
+    color: var(--accent-text);
   }
 
   .prompt-quote {
@@ -1233,11 +1245,11 @@ html.dark[data-accent="blue"] {
 
   .path-list a:hover code {
     border-color: var(--accent);
-    color: var(--accent);
+    color: var(--accent-text);
   }
 
   .path-context {
-    color: var(--subtle);
+    color: var(--muted);
     font-size: 11px;
   }
 
@@ -1261,7 +1273,7 @@ html.dark[data-accent="blue"] {
   .next-chip:hover {
     border-color: var(--accent);
     background: var(--panel);
-    color: var(--accent);
+    color: var(--accent-text);
   }
 
   .skill-footer {
@@ -1303,7 +1315,7 @@ html.dark[data-accent="blue"] {
   }
 
   .doc-section-index {
-    color: var(--accent);
+    color: var(--accent-text);
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.08em;
@@ -1366,7 +1378,7 @@ html.dark[data-accent="blue"] {
 
   .doc-card .source-note {
     margin-top: 12px;
-    color: var(--subtle);
+    color: var(--muted);
     font-size: 11.5px;
   }
 
@@ -1387,7 +1399,7 @@ html.dark[data-accent="blue"] {
   .door-steps li + li::before {
     content: "→";
     margin-right: 6px;
-    color: var(--subtle);
+    color: var(--muted);
   }
 
   .door-steps a {
@@ -1399,12 +1411,12 @@ html.dark[data-accent="blue"] {
 
   .door-steps a:hover {
     border-color: var(--accent);
-    color: var(--accent);
+    color: var(--accent-text);
   }
 
   .gate-number {
     margin: 0 0 6px !important;
-    color: var(--accent) !important;
+    color: var(--accent-text) !important;
     font-size: 10.5px !important;
     font-weight: 700;
     letter-spacing: 0.1em;
@@ -1423,7 +1435,7 @@ html.dark[data-accent="blue"] {
   }
 
   .shortcut-rules li::marker {
-    color: var(--accent);
+    color: var(--accent-text);
   }
 
   .table-wrap {
@@ -1491,7 +1503,7 @@ html.dark[data-accent="blue"] {
 
   .guide-page .doc-section > .source-note {
     margin-top: 14px;
-    color: var(--subtle);
+    color: var(--muted);
     font-size: 11.5px;
   }
 
@@ -1501,7 +1513,7 @@ html.dark[data-accent="blue"] {
   }
 
   .guide-page .doc-section > .source-note a:hover {
-    color: var(--accent);
+    color: var(--accent-text);
   }
 
   /* Home ------------------------------------------------------------------- */
@@ -1530,7 +1542,7 @@ html.dark[data-accent="blue"] {
 
   .home-group-title {
     margin: 0;
-    color: var(--accent);
+    color: var(--accent-text);
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.12em;
@@ -1584,7 +1596,7 @@ html.dark[data-accent="blue"] {
   }
 
   .skill-card:hover .skill-card-name {
-    color: var(--accent);
+    color: var(--accent-text);
   }
 
   .skill-card-desc {
@@ -1597,7 +1609,7 @@ html.dark[data-accent="blue"] {
     margin-top: auto;
     padding-top: 8px;
     border-top: 1px dashed var(--line);
-    color: var(--subtle);
+    color: var(--muted);
     font-size: 11px;
   }
 
@@ -1634,6 +1646,19 @@ html.dark[data-accent="blue"] {
     flex-wrap: wrap;
     align-items: center;
     gap: 10px;
+  }
+
+  .lifecycle-block {
+    margin: 0;
+    padding: 18px 20px;
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    background: var(--code-bg);
+    color: var(--ink);
+    font-family: var(--font-mono-stack);
+    font-size: 12px;
+    line-height: 1.65;
+    white-space: pre;
   }
 
   @media (prefers-reduced-motion: reduce) {

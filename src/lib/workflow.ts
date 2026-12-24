@@ -36,6 +36,10 @@ export interface Workflow {
   routingRows: RoutingRow[];
   routingSourceUrl: string;
   explorerUrl: string;
+  design: {
+    lifecycle: string;
+    sourceUrl: string;
+  };
 }
 
 function plain(text: string): string {
@@ -171,6 +175,25 @@ function loadShortcut(): Workflow['shortcut'] {
   };
 }
 
+function loadDesignLifecycle(): Workflow['design'] {
+  const lines = read('docs/design.md').split('\n');
+  const start = lines.findIndex((line) => line === '## Lifecycle');
+  if (start < 0) throw new Error('docs/design.md: missing Lifecycle heading');
+  const fenceStart = lines.findIndex(
+    (line, index) => index > start && line.startsWith('```'),
+  );
+  if (fenceStart < 0) throw new Error('docs/design.md: missing lifecycle diagram');
+  let fenceEnd = fenceStart + 1;
+  while (fenceEnd < lines.length && !lines[fenceEnd].startsWith('```')) fenceEnd += 1;
+  if (fenceEnd >= lines.length) throw new Error('docs/design.md: unterminated lifecycle diagram');
+  const lifecycle = lines.slice(fenceStart + 1, fenceEnd).join('\n').trim();
+  if (!lifecycle) throw new Error('docs/design.md: empty lifecycle diagram');
+  return {
+    lifecycle,
+    sourceUrl: upstreamUrl('docs/design.md', start + 1),
+  };
+}
+
 export function loadWorkflow(): Workflow {
   const readme = loadReadmeModel();
   const routingSections = parseRoutingSections();
@@ -217,5 +240,6 @@ export function loadWorkflow(): Workflow {
     routingRows: loadRoutingRows(),
     routingSourceUrl: upstreamUrl('skills/pure-flow/SKILL.md'),
     explorerUrl: upstreamUrl('docs/workflow.html'),
+    design: loadDesignLifecycle(),
   };
 }

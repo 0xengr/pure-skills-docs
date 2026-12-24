@@ -66,3 +66,11 @@ test('routing table rows and explorer link are generated from pinned sources', (
   }
   assert.equal(workflow.explorerUrl, upstreamUrl('docs/workflow.html'));
 });
+
+test('design lifecycle is read from the pinned design doc', () => {
+  const workflow = loadWorkflow();
+  assert.match(workflow.design.lifecycle, /pure-flow/);
+  assert.match(workflow.design.lifecycle, /pure-debug/);
+  assert.match(workflow.design.lifecycle, /pure-ship/);
+  assert.ok(workflow.design.sourceUrl.includes(`/blob/${UPSTREAM_COMMIT}/docs/design.md#L`));
+});

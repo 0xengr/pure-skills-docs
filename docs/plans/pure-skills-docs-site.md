@@ -105,7 +105,7 @@ Build the Pure Skills documentation site as a static Astro 7 / Tailwind v4 site 
 - Write first tests: extend dist checker for routes, links, metadata; fail on incomplete build.
 - Verification: `pnpm test`, `pnpm check`, `pnpm build`, `node scripts/check-dist.mjs`; browser QA matrix.
 - Risks / rollback: browser unavailable → label manual checks unperformed.
-- Status: todo
+- Status: in-progress
 
 ### S7 — Vercel deployment (explicit approval gate)
 - Depends on: S6
