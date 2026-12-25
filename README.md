@@ -1,6 +1,8 @@
 # Pure Skills docs
 
-Documentation site for [Pure Skills](https://github.com/0xengr/pure-skills), built with Astro and deployed to Vercel.
+Documentation site for [Pure Skills](https://github.com/0xengr/pure-skills), built with Astro and deployed to Vercel at [pure-skills.vercel.app](https://pure-skills.vercel.app).
+
+Repository: [0xengr/pure-skills-docs](https://github.com/0xengr/pure-skills-docs).
 
 ## Requirements
 
@@ -26,7 +28,9 @@ Upstream Pure Skills content is consumed from the pinned `upstream/pure-skills` 
 
 ## Deploy
 
-Production deploys happen only after explicit approval:
+The Vercel project `pure-skills` is connected to `0xengr/pure-skills-docs` (`main` branch) for automatic production deployments on push.
+
+Manual production deploy/verification commands:
 
 ```bash
 vercel deploy --prod --yes --project pure-skills --create-if-missing
