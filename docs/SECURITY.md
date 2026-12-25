@@ -1,6 +1,6 @@
 # Security
 
-Status: draft
+Status: approved
 
 ## Scope
 
@@ -44,12 +44,12 @@ Static documentation site for Pure Skills, deployed to Vercel. No server runtime
 - Review submodule bump for unexpected or sensitive content.
 - `pnpm test`, `pnpm check`, `pnpm build` pass before deploy.
 
-## Assumptions (owner must confirm)
+## Assumptions (owner confirmed 2026-12-25)
 
-- (assumed) Public repository content is intended to be published.
-- (assumed) Vercel project under the logged-in owner account is acceptable.
-- (assumed) No privacy/legal requirements beyond MIT attribution.
+- Public repository content is intended to be published.
+- Vercel project `pure-skills` under the logged-in owner account is acceptable and owner-controlled.
+- No privacy/legal requirements beyond MIT attribution.
 
 ## Owner / review date
 
-Owner: 0xengr. Confirm threat model before marking approved.
+Owner: 0xengr. Approved 2026-12-25.

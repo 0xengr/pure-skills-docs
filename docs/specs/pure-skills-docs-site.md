@@ -25,7 +25,7 @@ A static documentation site at `https://pure-skills.vercel.app` that matches the
 - [x] Theme tests cover boot/storage/system fallback, accent fallback/persistence, and control state; content tests cover 11 skills, metadata anchors, prompt equality, extraction, and routes.
 - [x] `pnpm test`, `pnpm check`, `pnpm build` pass; dist checks catch broken internal links, missing metadata, and external runtime assets.
 - [x] Browser/responsive checks cover 320/390/768/1280px, both themes, three accents, reduced motion, keyboard use, and console cleanliness.
-- [ ] Production deploy happens only after explicit go/no-go; every route returns 200 at `https://pure-skills.vercel.app`.
+- [x] Production deploy happens only after explicit go/no-go; every route returns 200 at `https://pure-skills.vercel.app`.
 
 ## Non-goals
 

@@ -1,9 +1,9 @@
 # Evidence: pure-skills-docs-site
 
 Verdict: Verified
-Commit: 276483c
-Date (UTC): 2026-12-24T23:04:20Z
-Claim: S1–S6 complete and review fixes verified; release candidate ready for ship gate
+Commit: 41e49c4ccd01d42023b11db71ed119ea42638765
+Date (UTC): 2026-12-25T02:15:30Z
+Claim: S1–S7 complete; production deployed and production smoke verified
 Verifier: same context
 
 ## Acceptance criteria
@@ -157,3 +157,13 @@ Commit: `3b8feb4e2c2a76c5cd87beb4b297051eb0949e95`
 - Browser QA re-run after fixes → `Browser QA: all checks passed`.
 - Local production smoke (`node scripts/smoke-production.mjs http://127.0.0.1:4322`) → `Production smoke check passed: 21 checks ... (pinned 9681a90)`.
 - Independent re-review (`review.md`) verdict: APPROVE / 0 Critical / 0 Required after final route fix.
+
+## Slice build evidence — S7 (deploy)
+
+- Initial deploy attempt (`vercel deploy --prod --yes --project pure-skills --create-if-missing`) failed at Vercel build: `ENOENT: ... upstream/pure-skills/README.md`.
+- Root cause: `.vercelignore` unanchored patterns (`docs/`, `tests/`, `scripts/`, `README.md`) also excluded upstream submodule files. Fixed in `41e49c4` by anchoring to repo root; `vercel deploy --dry --json` confirmed upstream README/docs/design/scenarios/SKILL.md included (113 files).
+- Successful deploy → project `pure-skills`, production alias `https://pure-skills.vercel.app`, deployment id `dpl_9PmKmkZHn25V7K2HfLh6zLmKYoac`, READY.
+- `curl -sS -I https://pure-skills.vercel.app/` → HTTP/2 200; security headers present.
+- `node scripts/smoke-production.mjs https://pure-skills.vercel.app` → `Production smoke check passed: 21 checks against https://pure-skills.vercel.app (pinned 9681a90).`
+
+Release commit: `41e49c4ccd01d42023b11db71ed119ea42638765`

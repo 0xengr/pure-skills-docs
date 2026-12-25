@@ -112,14 +112,14 @@ Build the Pure Skills documentation site as a static Astro 7 / Tailwind v4 site 
 - Goal: Deploy verified site to `https://pure-skills.vercel.app`.
 - Areas/files: Vercel config if needed, deployment notes, production smoke script, `.vercel` ignored.
 - Acceptance criteria:
-  - [ ] Vercel project `pure-skills` linked/available
-  - [ ] Production deploy only after explicit go/no-go
-  - [ ] All routes 200 on production; generated content matches pinned commit
-  - [ ] Rollback path known; deploy result recorded
+  - [x] Vercel project `pure-skills` linked/available
+  - [x] Production deploy only after explicit go/no-go
+  - [x] All routes 200 on production; generated content matches pinned commit
+  - [x] Rollback path known; deploy result recorded
 - Write first tests: production smoke script checks routes/content; exercise against local preview first.
 - Verification: `vercel --prod` after approval → smoke script against production passes.
 - Risks / rollback: name taken or upload misses submodule → stop/fix; rollback to previous deployment.
-- Status: in-progress
+- Status: done
 
 ## Dependency edges
 

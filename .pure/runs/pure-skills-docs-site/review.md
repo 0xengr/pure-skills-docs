@@ -1,13 +1,13 @@
 # Review: pure-skills-docs-site
 
 Verdict: APPROVE WITH NOTES
-Commit: 276483c27f22a45303757a4fb3450eefe0b21f46
+Commit: 41e49c4ccd01d42023b11db71ed119ea42638765
 Base: 4b825dc642cb6eb9a060e54bf8d69288fbee4904
 Findings: 0 Critical, 0 Required, 5 Optional, 3 Nit
 
 ## Review target
 
-Full implementation from empty tree to release candidate `276483c` (code through `ade44dd`, plus S7 Vercel config/smoke check). Independent fresh-context review ran against `aecf43c`; re-review confirmed the Required fixes at `e7403f1` and final route fix at `ade44dd` (APPROVE: 0 Critical, 0 Required).
+Full implementation from empty tree to release commit `41e49c4` (code through `ade44dd`, S7 Vercel config/smoke check, and root-anchored `.vercelignore` fix verified by dry run). Independent fresh-context review ran against `aecf43c`; re-review confirmed the Required fixes at `e7403f1` and final route fix at `ade44dd` (APPROVE: 0 Critical, 0 Required).
 
 ## Axes
 
