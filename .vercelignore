@@ -1,6 +1,8 @@
-.github/
-.pure/
-docs/
-tests/
-scripts/
-README.md
+/.github/
+/.pure/
+/.astro/
+/dist/
+/docs/
+/tests/
+/scripts/
+/README.md
